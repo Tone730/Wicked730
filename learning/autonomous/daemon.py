@@ -42,6 +42,8 @@ SECRET_PATTERNS = [
     r"(?i)\b(rafael|siramadas)\b.*\b(address|phone|email|password)\b",
 ]
 
+MAX_COOLDOWN_SEC = 1800  # hard cap: no teacher/model ever cools down >30 min
+
 def now(): return datetime.now(timezone.utc).isoformat()
 def today(): return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
@@ -66,6 +68,16 @@ class State:
         self.data.setdefault("topic_cursor", 0)
         self.data.setdefault("coverage", {})  # skill -> {events, verified, last}
         self.data.setdefault("alerts", [])
+        # Repair stale state from the old cooldown bug (Retry-After was honored
+        # up to 6h, so one OVH 429 stalled learning for ~5.5h): clamp every
+        # persisted cooldown to the 30-min cap on load.
+        cap = time.time() + MAX_COOLDOWN_SEC
+        for h in self.data["health"].values():
+            # A cooldown beyond the cap could only come from the old bug;
+            # clear it outright so learning resumes immediately.
+            if h.get("cooldown_until", 0) > cap: h.pop("cooldown_until", None)
+            for m, until in list(h.get("model_cooldowns", {}).items()):
+                if until > cap: del h["model_cooldowns"][m]
     def save(self): self.path.write_text(json.dumps(self.data, indent=1))
     def paused(self): return (self.dir / "PAUSED").exists()
     def quota_used(self, teacher):
@@ -101,8 +113,10 @@ class TeacherRouter:
         if not models: return None
         i = self.model_cursor.get(t["id"], 0)
         # rotate models: spreads load across per-model limits, legally
+        cooling = self.state.data["health"].get(t["id"], {}).get("model_cooldowns", {})
         for k in range(len(models)):
             m = models[(i + k) % len(models)]
+            if cooling.get(m, 0) > time.time(): continue  # per-model cooldown
             last = self.state.data["last_call"].get(f"{t['id']}/{m}", 0)
             if time.time() - last >= t.get("min_interval_sec_per_model", 0):
                 self.model_cursor[t["id"]] = (i + k + 1) % len(models)
@@ -137,14 +151,17 @@ class TeacherRouter:
             model = self._pick_model(t)
             if t.get("models") and not model: continue
             text = latency = None; last_err = None
-            for _attempt in range(max(1, len(t.get("models") or [1]))):
+            # Rotate across models on per-model errors (e.g. OVH 2 req/min
+            # per model): one model 429ing must not cool down the provider.
+            for _attempt in range(min(8, max(1, len(t.get("models") or [1])))):
                 if not model: break
                 try:
                     text, latency = self._call(t, model, prompt, system); break
                 except Exception as e:
                     last_err = e
                     self.state.data["last_call"][f"{tid}/{model}"] = time.time()
-                    if any(k in str(e) for k in ("429","401","400","unavailable","empty completion","unexpected response")):
+                    self._record_model_fail(t, model, e)
+                    if any(k in str(e) for k in ("429","401","400","404","unavailable","empty completion","unexpected response","capacity")):
                         model = self._pick_model(t); continue  # per-model limit: next model
                     break
             if text is None:
@@ -153,18 +170,37 @@ class TeacherRouter:
             self.state.data["last_call"][f"{tid}/{model}"] = time.time()
             h = self.state.data["health"].setdefault(tid, {"ok": 0, "fail": 0})
             h["ok"] = h.get("ok", 0) + 1; h["last_ok"] = now()
+            h["fail_streak"] = 0; h.pop("cooldown_until", None)
+            h.get("model_cooldowns", {}).pop(model, None)
             ans = {"teacher": tid, "model": model, "trust_weight": t.get("trust_weight", 0.5),
                    "text": text, "latency_sec": round(latency, 2)}
             self._cache_put(cache_key, ans)
             return ans
         return {"error": "no teacher available (limits/cooldowns/keys)", "teacher": None}
 
+    def _backoff(self, e, streak):
+        """Minutes-scale backoff, hard-capped at MAX_COOLDOWN_SEC (30m).
+        Honor Retry-After only within the cap — a provider asking for hours
+        (LLM7 quota, OVH) gets retried after 30m, other teachers carry on."""
+        retry = getattr(e, "retry_after", None)
+        if retry: return max(30, min(retry, MAX_COOLDOWN_SEC))
+        s = str(e)
+        if "429" in s or "capacity" in s: base = 180        # rate limit: 3m
+        elif any(k in s for k in ("400", "401", "404")): base = 900  # bad model/auth
+        elif "Connection refused" in s: base = 600          # local server absent
+        else: base = 120
+        return min(MAX_COOLDOWN_SEC, base * (2 ** min(streak - 1, 3)))
+
+    def _record_model_fail(self, t, model, e):
+        h = self.state.data["health"].setdefault(t["id"], {"ok": 0, "fail": 0})
+        h.setdefault("model_cooldowns", {})[model] = time.time() + self._backoff(e, 1)
+
     def _record_fail(self, t, e):
         h = self.state.data["health"].setdefault(t["id"], {"ok": 0, "fail": 0})
-        h["fail"] = h.get("fail", 0) + 1; h["last_error"] = str(e)[:200]; h["last_fail"] = now()
-        retry = getattr(e, "retry_after", None)
-        # backoff: honor Retry-After, else exponential-ish 5m * fails (cap 6h)
-        h["cooldown_until"] = time.time() + (min(retry, 21600) if retry else min(21600, 300 * h["fail"]))
+        h["fail"] = h.get("fail", 0) + 1
+        h["fail_streak"] = h.get("fail_streak", 0) + 1
+        h["last_error"] = str(e)[:200]; h["last_fail"] = now()
+        h["cooldown_until"] = time.time() + self._backoff(e, h["fail_streak"])
 
     def _call(self, t, model, prompt, system):
         start = time.time()
@@ -190,6 +226,11 @@ class TeacherRouter:
             err = RuntimeError(f"HTTP {e.code}: {e.read().decode('utf-8','replace')[:200]}")
             ra = e.headers.get("Retry-After")
             if ra and ra.isdigit(): err.retry_after = int(ra)
+            elif ra:
+                try:
+                    from email.utils import parsedate_to_datetime
+                    err.retry_after = max(0, int(parsedate_to_datetime(ra).timestamp() - time.time()))
+                except Exception: pass
             raise err
         if t["id"] == "pollinations-classic":
             text = raw.strip()
@@ -329,7 +370,11 @@ def reverify(cfg, state, router):
         t = router.teachers[tid]
         if t["group"] == "free_tier_key_required" and not os.environ.get(t.get("env", "")):
             results[tid] = {"status": None, "ok": None, "skipped": "no key configured", "ts": now()}; continue
-        url = t["base_url"].rstrip("/") + ("/models" if "pollinations" not in tid else "/models")
+        if t.get("health_url") is None and "health_url" in t:
+            # No anonymous catalog endpoint (e.g. JarvisClaw /models is 401);
+            # chat itself is the health check, don't demote on reverify.
+            results[tid] = {"status": None, "ok": None, "skipped": "no anonymous health endpoint", "ts": now()}; continue
+        url = t.get("health_url") or (t["base_url"].rstrip("/") + "/models")
         if tid == "ai-horde-anonymous": url = "https://aihorde.net/api/v2/status/heartbeat"
         if tid == "ollama-local": url = "http://127.0.0.1:11434/api/tags"
         try:
@@ -339,8 +384,8 @@ def reverify(cfg, state, router):
         except Exception as e:
             results[tid] = {"status": None, "ok": False, "error": str(e)[:160], "ts": now()}
             h = state.data["health"].setdefault(tid, {"ok": 0, "fail": 0})
-            h["cooldown_until"] = time.time() + 3600  # auto-demote 1h, router fails over
-            state.data["alerts"].append({"ts": now(), "teacher": tid, "alert": "reverify failed, demoted 1h", "error": str(e)[:160]})
+            h["cooldown_until"] = time.time() + 900  # auto-demote 15m, router fails over
+            state.data["alerts"].append({"ts": now(), "teacher": tid, "alert": "reverify failed, demoted 15m", "error": str(e)[:160]})
     healthy = [t for t, r in results.items() if r["ok"] is True]
     if len(healthy) < cfg.get("redundancy", {}).get("min_healthy_teachers", 2):
         state.data["alerts"].append({"ts": now(), "alert": f"only {len(healthy)} healthy teachers", "healthy": healthy})

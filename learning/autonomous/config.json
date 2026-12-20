@@ -6,15 +6,54 @@
   "ai-horde-anonymous"
  ],
  "enabled": true,
- "interval_minutes": 60,
+ "expansion": {
+  "expansion_ratio": 0.34,
+  "frontier_topics": [
+   "frontier AI models and agent architectures",
+   "new programming languages and runtimes",
+   "web platform APIs and browser internals",
+   "cloud and edge infrastructure",
+   "cybersecurity threats and defenses 2026",
+   "reverse engineering tooling advances",
+   "game engines and graphics",
+   "mobile platforms",
+   "data engineering and streaming",
+   "ML training and inference optimization",
+   "robotics and IoT",
+   "business automation and ecommerce operations"
+  ]
+ },
+ "interval_minutes": 15,
  "judge_every": 1,
  "max_output_tokens_per_request": 1500,
- "max_requests_per_day": 240,
+ "max_requests_per_day": 800,
+ "mode": "always-on",
  "out_events": "state/events.jsonl",
- "questions_per_cycle": 6,
+ "questions_per_cycle": 4,
+ "redundancy": {
+  "alert_on_primary_down": true,
+  "auto_demote_dead_teachers": true,
+  "catalog_refresh": true,
+  "min_healthy_teachers": 2,
+  "reverify_every_hours": 24
+ },
+ "schedule": {
+  "active_hours_local": [
+   0,
+   24
+  ],
+  "background_priority": true,
+  "night_pacing_factor": 0.5,
+  "pause_when_user_active": false,
+  "resume_after_restart": true,
+  "spread_requests": true
+ },
  "state_dir": "state",
  "teachers_order": [
   "ovh-anonymous",
+  "kilo-gateway",
+  "jarvisclaw-free",
+  "blockrun-free",
   "pollinations-classic",
   "llm7-keyless",
   "groq",
@@ -43,41 +82,5 @@
   "local LLM serving Ollama llama.cpp vLLM",
   "agent workflows planning and verification"
  ],
- "verify_with_judge": true,
- "mode": "always-on",
- "schedule": {
-  "active_hours_local": [
-   0,
-   24
-  ],
-  "night_pacing_factor": 0.5,
-  "spread_requests": true,
-  "background_priority": true,
-  "pause_when_user_active": false,
-  "resume_after_restart": true
- },
- "redundancy": {
-  "min_healthy_teachers": 2,
-  "reverify_every_hours": 24,
-  "auto_demote_dead_teachers": true,
-  "alert_on_primary_down": true,
-  "catalog_refresh": true
- },
- "expansion": {
-  "frontier_topics": [
-   "frontier AI models and agent architectures",
-   "new programming languages and runtimes",
-   "web platform APIs and browser internals",
-   "cloud and edge infrastructure",
-   "cybersecurity threats and defenses 2026",
-   "reverse engineering tooling advances",
-   "game engines and graphics",
-   "mobile platforms",
-   "data engineering and streaming",
-   "ML training and inference optimization",
-   "robotics and IoT",
-   "business automation and ecommerce operations"
-  ],
-  "expansion_ratio": 0.34
- }
+ "verify_with_judge": true
 }

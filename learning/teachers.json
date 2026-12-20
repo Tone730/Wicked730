@@ -71,20 +71,27 @@
    "min_interval_sec_per_model": 31,
    "models": [
     "Qwen3.8-27B",
-    "gpt-oss-120b",
-    "gpt-oss-20b",
+    "Qwen3.6-27B",
+    "qwen3.6-35b-a3b",
     "DeepSeek-V4.1-Flash-1017",
     "Qwen3.5-397B-A17B",
-    "qwen3.6-35b-a3b",
+    "Qwen3.5-9B",
+    "gpt-oss-120b",
+    "gpt-oss-20b",
     "Meta-Llama-3_3-70B-Instruct",
     "Mistral-Small-3.2-24B-Instruct-2506",
     "gemma-4-26b-a4b",
+    "nemotron3-nano-30b",
+    "nemotron3-omni-30b",
+    "laguna-xs-2.1",
+    "Qwen2.5-VL-72B-Instruct",
+    "qwen3-vl-30b-a3b",
     "Olala-v1.0-mini-7A1B"
    ],
    "name": "OVHcloud AI Endpoints (anonymous)",
    "privacy": "EU-hosted; OVH docs say data not stored/shared during or after use (billing data only). Still: synthetic questions only by default.",
    "trust_weight": 0.65,
-   "verified": "2026-12-20 live: Qwen3.8-27B HTTP 200 in 29.3s (262K ctx), gpt-oss-20b HTTP 200 in 1.0s; /models lists 33 models. Primary teacher."
+   "verified": "2026-12-20 live: Qwen3.8-27B HTTP 200 in 29.3s (262K ctx), gpt-oss-20b HTTP 200 in 1.0s; /models lists 33 models. Primary teacher. Repair 2026-12-20: catalog re-verified, rotation expanded to 17 chat models."
   },
   {
    "auth": "none",
@@ -129,6 +136,70 @@
    "privacy": "Prompts run on volunteer hardware \u2014 assume readable by strangers. Synthetic/public questions ONLY, never personal data.",
    "trust_weight": 0.4,
    "verified": "2026-12-20: heartbeat HTTP 200, text model pool live (dynamic). Generation not tested (async queue); optional slow background teacher, disabled by default."
+  },
+  {
+   "auth": "none (documented unauthenticated for free models)",
+   "base_url": "https://ai-gateway.kilo.ai/api/v1",
+   "documented_limit": "~100-200 req/hr/IP unpublished; free models only unauthenticated",
+   "id": "kilo-gateway",
+   "min_interval_sec_per_model": 20,
+   "models": [
+    "kilo-auto/free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "prime-intellect/intellect-4:free",
+    "openrouter/free",
+    "upstage/solar-mini-4-5-free",
+    "scaledown/toolcall:free",
+    "scaledown/toolcall-fast:free",
+    "recursive/flint-v1.1:free",
+    "~recursive/flint-latest:free",
+    "liquid/lfm-3-1.7b:free",
+    "stealth/glyph-cluster"
+   ],
+   "name": "Kilo Gateway (keyless free models)",
+   "privacy": "Free models mayTrainOnYourPrompts=true per catalog; synthetic curriculum questions ONLY, never private data.",
+   "trust_weight": 0.55,
+   "verified": "2026-12-20 live: catalog 200 (14 free IDs), kilo-auto/free chat 200 in 1.4s served by nemotron-3.5-super-vl:free, cost 0."
+  },
+  {
+   "auth": "none",
+   "base_url": "https://api.jarvisclaw.ai/v1",
+   "documented_limit": "per-IP/min unpublished; send NO Authorization header (placeholder=401)",
+   "health_url": null,
+   "id": "jarvisclaw-free",
+   "min_interval_sec_per_model": 30,
+   "models": [
+    "auto/free"
+   ],
+   "name": "JarvisClaw auto/free router",
+   "privacy": "Terms not located; synthetic questions only.",
+   "trust_weight": 0.45,
+   "verified": "2026-12-20 live: auto/free chat 200 in 1.2s served by glm-4-flash; /models 401 anonymous (health_url null)."
+  },
+  {
+   "auth": "none (no key, no wallet for free models)",
+   "base_url": "https://blockrun.ai/api/v1",
+   "documented_limit": "no published cap; free capacity frequently exhausted (429 Retry-After 30s)",
+   "id": "blockrun-free",
+   "min_interval_sec_per_model": 30,
+   "models": [
+    "poolside/laguna-xs-2.1",
+    "nvidia/nemotron-3.5-lightning",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "thinkingmachines/inkling-2-small",
+    "nvidia/nemotron-3-ultra-550b",
+    "nvidia/nemotron-3-super-120b",
+    "nvidia/nemotron-3.5-bolt",
+    "nvidia/minimax-m3.1-flash",
+    "stepfun/step-5-preview"
+   ],
+   "name": "BlockRun free models",
+   "privacy": "Free-tier hosts may improve service with prompts; synthetic questions only. May substitute another free model (check response model).",
+   "trust_weight": 0.45,
+   "verified": "2026-12-20 live: catalog 200 (9 free, 4 available); laguna-xs-2.1 chat 429 capacity Retry-After=30. Backoff lane, not primary."
   }
  ],
  "local": [
@@ -136,11 +207,11 @@
    "auth": "none",
    "base_url": "http://127.0.0.1:11434/v1",
    "id": "ollama-local",
-   "note": "Wicked730 self-study + local teachers; fully private, no quota. Final fallback.",
-   "trust_weight": 0.6,
    "models": [
     "wicked730"
-   ]
+   ],
+   "note": "Wicked730 self-study + local teachers; fully private, no quota. Final fallback.",
+   "trust_weight": 0.6
   }
  ],
  "notes": "Keyless teachers are verified by live test (docs/keyless-teachers.md). Router respects documented limits; never rotate identities/IPs to evade limits \u2014 rotation is across providers/models within each provider's published per-model limit.",
