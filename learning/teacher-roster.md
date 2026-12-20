@@ -32,7 +32,7 @@ OpenAI GPT family, Anthropic Claude family, Google Gemini family, xAI Grok.
 - Watch: verbosity, over-hedging, persona bleed, cost — distill, don't imitate.
 
 ### 2. Strong open / value cloud (weight 0.8)
-DeepSeek (chat + reasoner + coder), Kimi/Moonshot, Qwen cloud, GLM/Z.ai,
+DeepSeek (chat + reasoner + coder), Kimi/Moonshot, Qwen cloud, GLM (via other providers; Z.ai direct is not free — payment demanded at signup, Rafael-verified 2026-12-20),
 MiniMax, Mistral, Cohere, Perplexity Sonar (research/citations).
 - Learn: DeepSeek reasoning traces + FIM completion patterns; Kimi
   long-context + agentic tool use; Qwen coder patterns (same family as base —

@@ -4,6 +4,14 @@
 dated third-party trackers citing them (Nov–Dec 2026 checks). Free tiers change
 fast — re-verify limits on the provider page before depending on any number here.
 
+> **Correction 2026-12-20 (Rafael, firsthand):** Z.ai was originally ranked
+> #1 here as permanently free based on its published $0 Flash pricing.
+> Rafael tried signing up the same day and reports: "Payment right away no
+> free options." Z.ai is therefore moved to not-actually-free below and
+> removed from the shortlist, teacher bench, and AbyssCode preset spec.
+> Cloudflare / NVIDIA / Cohere move up. Trust the signup flow over the
+> pricing page.
+
 Goal: free, no-card, quick-signup model APIs like Groq / Google AI Studio /
 OpenRouter, usable day-to-day in AbyssCode and as Wicked730 backup teachers.
 
@@ -13,25 +21,9 @@ AI Horde opt-in. See `docs/keyless-teachers.md`.
 
 ---
 
-## Ranked shortlist — worth Rafael's time (top 8)
+## Ranked shortlist — worth Rafael's time (top 7)
 
-### 1. Z.ai (Zhipu GLM) — permanently free Flash models ⭐ best value
-- **Signup:** https://z.ai/model-api — email or Google/GitHub, verify email,
-  profile menu → API Keys → Add API Key (Standard key, not Coding Plan key).
-- **Card:** No. No top-up needed for the free models.
-- **Free:** `glm-4.7-flash` (text/coding, ~200K context), `glm-4.5-flash`,
-  `glm-4.6v-flash` (vision) priced $0 input/output on the official pricing
-  page — a standing free tier, not trial credits, no expiry published.
-- **Limits:** concurrency-based, ~1 concurrent request / ~1 req/sec on free
-  accounts; long-context (>8K) requests throttled harder under load. Fine for
-  single-user AbyssCode + sequential teacher calls.
-- **OpenAI-compatible:** Yes — base `https://api.z.ai/api/paas/v4`, Bearer key.
-- **Privacy:** Zhipu infrastructure is China-operated. Synthetic curriculum /
-  general coding only; do not send personal data, vault contents, or secrets.
-- **Ease:** High. **Regular use:** Yes — this is the closest thing to a
-  permanent free daily driver in this round.
-
-### 2. Cloudflare Workers AI — daily free allowance, best privacy
+### 1. Cloudflare Workers AI — daily free allowance, best privacy
 - **Signup:** https://dash.cloudflare.com/sign-up (Rafael already has a
   Cloudflare account connected in Muse) → Workers AI page →
   "Use REST API" → Create a Workers AI API Token; also copy the **Account ID**
@@ -49,7 +41,7 @@ AI Horde opt-in. See `docs/keyless-teachers.md`.
 - **Ease:** Medium (two values). AbyssCode PR #12 already supports the
   account-ID field. **Regular use:** Yes, daily-reset allowance.
 
-### 3. NVIDIA NIM (build.nvidia.com) — highest free rate, prototyping terms
+### 2. NVIDIA NIM (build.nvidia.com) — highest free rate, prototyping terms
 - **Signup:** https://build.nvidia.com — create/sign in to NVIDIA Developer
   account (possible SMS phone verification), open any model page →
   Generate API Key.
@@ -65,7 +57,7 @@ AI Horde opt-in. See `docs/keyless-teachers.md`.
 - **Ease:** High (if no SMS friction). **Regular use:** Yes for personal
   dev/teacher work within the prototyping terms.
 
-### 4. Cohere Trial key — Embed/Rerank + North Mini Code
+### 3. Cohere Trial key — Embed/Rerank + North Mini Code
 - **Signup:** https://dashboard.cohere.com/api-keys — sign up (email/Google/
   GitHub); a trial key named **default** is auto-created, just copy it.
 - **Card:** No.
@@ -79,7 +71,7 @@ AI Horde opt-in. See `docs/keyless-teachers.md`.
 - **Ease:** Very high. **Regular use:** Light — 1,000 calls/mo is a supplement,
   but Embed/Rerank are genuinely useful for Wicked730 RAG/vault search.
 
-### 5. Baseten — ~$30 starter credit, no card, zero retention
+### 4. Baseten — ~$30 starter credit, no card, zero retention
 - **Signup:** https://app.baseten.co — email/Google/GitHub, create workspace,
   then keys at https://app.baseten.co/settings/api_keys (inference-scoped key
   is enough).
@@ -94,7 +86,7 @@ AI Horde opt-in. See `docs/keyless-teachers.md`.
 - **Ease:** High. **Regular use:** Until the credit burns down — spend it on
   flagship-model teacher bursts / evals, not daily chat.
 
-### 6. Nebius AI Builder Program — $25 Token Factory + partner credits
+### 5. Nebius AI Builder Program — $25 Token Factory + partner credits
 - **Signup:** https://dev.nebius.com/builders — free program; form asks name,
   email, company/university, role, country, what you're building; double
   opt-in email verification. Then redeem credit codes, create API key.
@@ -108,7 +100,7 @@ AI Horde opt-in. See `docs/keyless-teachers.md`.
 - **Ease:** Medium (form + verification, possible review wait).
   **Regular use:** 90-day burst; Tavily credit also feeds AbyssCode research.
 
-### 7. SambaNova Cloud — tiny but truly no-card
+### 6. SambaNova Cloud — tiny but truly no-card
 - **Signup:** https://cloud.sambanova.ai/apis — create account, create key
   (shown once).
 - **Card:** No payment method linked = free tier (official rate-limit docs;
@@ -120,7 +112,7 @@ AI Horde opt-in. See `docs/keyless-teachers.md`.
 - **Ease:** High signup, low daily value (~40 requests/day total).
   AbyssCode PR #12 already has the provider; update its free-model list.
 
-### 8. Pollinations key tier (Quest Pollen) — media + variety
+### 7. Pollinations key tier (Quest Pollen) — media + variety
 - **Signup:** https://enter.pollinations.ai/keys — sign in with GitHub/Google,
   create secret key (`sk_…`, budget/expiry/model allowlist supported).
 - **Card:** No for Quest Pollen. Free balance comes from setup quests
@@ -144,14 +136,14 @@ as a daily LLM API. Token format `r8_…`.
 
 | Provider | Card? | Free offer | OpenAI-compat base | Verdict |
 |---|---|---|---|---|
-| Z.ai GLM | No | 3 Flash models $0 standing, ~1 conc. | `api.z.ai/api/paas/v4` | ✅ Shortlist #1 |
-| Cloudflare Workers AI | No | 10K Neurons/day | `api.cloudflare.com/client/v4/accounts/{id}/ai/v1` | ✅ #2 |
-| NVIDIA NIM | No (maybe SMS) | 40 RPM prototyping | `integrate.api.nvidia.com/v1` | ✅ #3 |
-| Cohere Trial | No | 1,000 calls/mo | `api.cohere.com/compatibility/v1` | ✅ #4 |
-| Baseten | No | ~$30 one-time (amount unpublished) | `inference.baseten.co/v1` | ✅ #5 |
-| Nebius Builder | No | $25 Token Factory + $25 Tavily + $25 cloud, 90d | `api.tokenfactory.nebius.com/v1` | ✅ #6 |
-| SambaNova | No | 20 RPD/model × 2 models | `api.sambanova.ai/v1` | ✅ #7 |
-| Pollinations key | No | ~3 Quest Pollen via quests | `gen.pollinations.ai/v1` | ✅ #8 |
+| Z.ai GLM | **Yes — payment demanded at signup** | Published $0 Flash pricing, but Rafael's firsthand signup 2026-12-20: "Payment right away no free options" | `api.z.ai/api/paas/v4` | ❌ Not actually free — do not sign up |
+| Cloudflare Workers AI | No | 10K Neurons/day | `api.cloudflare.com/client/v4/accounts/{id}/ai/v1` | ✅ 1 |
+| NVIDIA NIM | No (maybe SMS) | 40 RPM prototyping | `integrate.api.nvidia.com/v1` | ✅ 2 |
+| Cohere Trial | No | 1,000 calls/mo | `api.cohere.com/compatibility/v1` | ✅ 3 |
+| Baseten | No | ~$30 one-time (amount unpublished) | `inference.baseten.co/v1` | ✅ 4 |
+| Nebius Builder | No | $25 Token Factory + $25 Tavily + $25 cloud, 90d | `api.tokenfactory.nebius.com/v1` | ✅ 5 |
+| SambaNova | No | 20 RPD/model × 2 models | `api.sambanova.ai/v1` | ✅ 6 |
+| Pollinations key | No | ~3 Quest Pollen via quests | `gen.pollinations.ai/v1` | ✅ 7 |
 | Replicate | No | One-time free runs, media models | native API | Bonus only |
 | Fireworks | No | $1 starter, 10 RPM, then suspended | `api.fireworks.ai/inference/v1` | Tiny one-off; already in AbyssCode |
 | SiliconFlow | No card, but ID verification | $1 global credit; ¥0 models behind real-name verification (foreign passports not accepted online) | `api.siliconflow.com/v1` | ⚠️ Friction; skip unless wanted |
@@ -181,20 +173,17 @@ as a daily LLM API. Token format `r8_…`.
 Current chain: OVHcloud keyless (primary) → Groq → Gemini → OpenRouter →
 Pollinations/LLM7/AI Horde → local self-study. Add, in order, once keys exist:
 
-1. **Z.ai `glm-4.7-flash`** — high-volume synthetic curriculum teacher
-   (standing $0, 200K context). Serialize calls (~1 concurrency); backoff on
-   throttle. Synthetic prompts only (China-operated infra).
-2. **Cloudflare Workers AI** (gpt-oss-120b / Llama 3.3 70B) — daily-reset
+1. **Cloudflare Workers AI** (gpt-oss-120b / Llama 3.3 70B) — daily-reset
    teacher; best privacy (ZDR, no training), so it is the first backup
    allowed non-synthetic-but-non-sensitive prompts. Track Neurons/day budget.
-3. **NVIDIA NIM** — 40 RPM burst teacher for judge/verification passes;
+2. **NVIDIA NIM** — 40 RPM burst teacher for judge/verification passes;
    prototyping terms + prompt recording ⇒ synthetic only.
-4. **Cohere** — Embed/Rerank for knowledge-pack retrieval quality; North Mini
+3. **Cohere** — Embed/Rerank for knowledge-pack retrieval quality; North Mini
    Code as an occasional coding teacher within 1,000 calls/mo. Non-commercial.
-5. **Baseten + Nebius credits** — spend-down flagship bursts (GLM-5.3,
+4. **Baseten + Nebius credits** — spend-down flagship bursts (GLM-5.3,
    DeepSeek, Kimi) for evals/distillation sprints before expiry; Nebius
    90-day clock starts at issuance, so claim when ready to use.
-6. **SambaNova** — last-resort 40 req/day trickle.
+5. **SambaNova** — last-resort 40 req/day trickle.
 
 Router rules: per-provider health check + cooldown on 429, Retry-After
 backoff, quota/budget tracking per provider, privacy label per teacher
@@ -210,9 +199,6 @@ Cloudflare (account-ID field exists), NVIDIA NIM, Cohere, SambaNova,
 DeepInfra, Novita, Hyperbolic, Together, Fireworks, Venice, Pollinations.
 
 Add new presets:
-- **Z.ai** — base `https://api.z.ai/api/paas/v4`, Bearer, free models
-  `glm-4.7-flash` / `glm-4.5-flash` / `glm-4.6v-flash`, badge
-  "Free · No card", concurrency note, synthetic-only privacy label.
 - **Baseten** — base `https://inference.baseten.co/v1`, Bearer, badge
   "~$30 starter · No card", ZDR label, credit-balance warning.
 - **Nebius Token Factory** — base `https://api.tokenfactory.nebius.com/v1`,
@@ -225,7 +211,7 @@ Add new presets:
 
 Fix/remove:
 - **Remove/disable GitHub Models preset** — retired 2026-07-30; endpoint dead.
-- Mark Mistral, Hugging Face Inference, Chutes, Kluster, DeepInfra, Novita,
+- Mark Z.ai (payment demanded at signup, Rafael-verified 2026-12-20), Mistral, Hugging Face Inference, Chutes, Kluster, DeepInfra, Novita,
   Hyperbolic, Together, Venice, Lambda, Crusoe, Parasail, GMI, Scaleway,
   ModelScope, LLM7-key as **not free / card required** in the catalog so
   nobody wastes signup time. Dead endpoints must not ship as "free".
