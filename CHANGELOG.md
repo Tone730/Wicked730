@@ -1,8 +1,25 @@
 # Changelog
 
-## Unreleased
-- Round 4: release + growth packaging — versioning, publishing prep
-  (HF/Ollama), benchmark report template, community kit, public roadmap.
+## v0.0.5 — 2026-12-20 (round 5: autonomous 24/7 teacher learning)
+- Keyless teacher research + live verification: OVHcloud anonymous primary
+  (Qwen3.8-27B/gpt-oss verified), Pollinations fallback (broken upstream),
+  LLM7 last-resort, AI Horde opt-in; HF/ApiFreeLLM/DDG/OpenCode excluded
+  with evidence. Registry: learning/teachers.json, docs/keyless-teachers.md.
+- Autonomous daemon (learning/autonomous/): teacher router with redundancy
+  + per-model/provider failover, health/cooldowns/alerts, re-verification,
+  cache, budgets, pause/resume, judge verification, coverage tracking.
+  24/7 always-on/scheduled/manual modes, night pacing, resume after restart.
+- Weighted curriculum (learning/curriculum-topics.json): common-build 35%
+  (Discord bots, Electron, harnesses, wallpaper, VM sandbox, storefront,
+  GitHub/CI, Windows), tools 25% (every AbyssCode tool), breadth 25%,
+  frontier 10%, generalist 5% + corpus headings + weakness drills.
+- Privacy: synthetic questions only leave the machine by default; filter
+  blocks secrets/personal data; training promotion needs Rafael approval.
+- Tested: mock cycle + live OVH teacher/judge cycle end-to-end.
+
+## v0.0.4 — 2026-12-20 (round 4: release + growth packaging)
+- Versioning, publishing prep (HF/Ollama), benchmark report template,
+  community kit, public roadmap.
 
 ## v0.0.3 — 2026-12-20 (round 3: total learning coverage)
 - Teacher roster: 10 teacher classes (frontier/open/fast/free/local/

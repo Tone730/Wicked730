@@ -1,0 +1,148 @@
+{
+ "excluded": [
+  {
+   "id": "huggingface-inference",
+   "reason": "No free inference tier as of late 2026: free accounts get no Inference Providers credits; anonymous router call verified HTTP 401 on 2026-12-20. Hub/model downloads remain free."
+  },
+  {
+   "id": "apifreellm",
+   "reason": "Directory only; its own API/keys discontinued (terms updated 2026-12-14). Useful as a catalog reference, not a teacher."
+  },
+  {
+   "id": "duckduckgo-ai-chat",
+   "reason": "No official public API for third-party use; scraping the consumer chat would violate terms. Skipped."
+  },
+  {
+   "id": "opencode-free-models",
+   "reason": "Free models only work inside OpenCode; calling that endpoint from AbyssCode/Wicked730 would abuse another product's free tier. Skipped (see round AC research)."
+  }
+ ],
+ "format": "wicked730-teachers/v1",
+ "free_tier_key_required": [
+  {
+   "base_url": "https://api.groq.com/openai/v1",
+   "env": "GROQ_API_KEY",
+   "id": "groq",
+   "note": "Free tier, no card; generous daily caps; data not retained by default beyond abuse logs.",
+   "trust_weight": 0.7
+  },
+  {
+   "base_url": "https://openrouter.ai/api/v1",
+   "env": "OPENROUTER_API_KEY",
+   "id": "openrouter-free",
+   "note": "Free models (:free); some providers may train on free prompts unless opted out.",
+   "trust_weight": 0.6
+  },
+  {
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+   "env": "GEMINI_API_KEY",
+   "id": "google-ai-studio",
+   "note": "Free tier; free-tier content eligible for product improvement per Google terms.",
+   "trust_weight": 0.75
+  },
+  {
+   "base_url": "https://api.cerebras.ai/v1",
+   "env": "CEREBRAS_API_KEY",
+   "id": "cerebras",
+   "note": "Free tier, very fast.",
+   "trust_weight": 0.7
+  },
+  {
+   "base_url": "https://api.scaleway.ai/v1",
+   "env": "SCALEWAY_API_KEY",
+   "id": "scaleway",
+   "note": "1M free tokens trial, card/billing activation required; EU-hosted, not used for training.",
+   "trust_weight": 0.65
+  },
+  {
+   "base_url": "https://gen.pollinations.ai/v1",
+   "env": "POLLINATIONS_API_KEY",
+   "id": "pollinations-key",
+   "note": "Key removes per-IP classic limits, unlocks full catalog.",
+   "trust_weight": 0.6
+  }
+ ],
+ "keyless": [
+  {
+   "auth": "none",
+   "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+   "documented_limit": "2 requests/min per IP per model (anonymous); 400/min per project+model with key+payment method",
+   "id": "ovh-anonymous",
+   "min_interval_sec_per_model": 31,
+   "models": [
+    "Qwen3.8-27B",
+    "gpt-oss-120b",
+    "gpt-oss-20b",
+    "DeepSeek-V4.1-Flash-1017",
+    "Qwen3.5-397B-A17B",
+    "qwen3.6-35b-a3b",
+    "Meta-Llama-3_3-70B-Instruct",
+    "Mistral-Small-3.2-24B-Instruct-2506",
+    "gemma-4-26b-a4b",
+    "Olala-v1.0-mini-7A1B"
+   ],
+   "name": "OVHcloud AI Endpoints (anonymous)",
+   "privacy": "EU-hosted; OVH docs say data not stored/shared during or after use (billing data only). Still: synthetic questions only by default.",
+   "trust_weight": 0.65,
+   "verified": "2026-12-20 live: Qwen3.8-27B HTTP 200 in 29.3s (262K ctx), gpt-oss-20b HTTP 200 in 1.0s; /models lists 33 models. Primary teacher."
+  },
+  {
+   "auth": "none",
+   "base_url": "https://text.pollinations.ai",
+   "daily_cap": 100,
+   "documented_limit": "1 reply / 45s per IP, max 100/day, prompt <=16000 chars, reply <=1500 tokens; legacy API, may be deprecated",
+   "id": "pollinations-classic",
+   "min_interval_sec_per_model": 46,
+   "models": [
+    "openai-fast"
+   ],
+   "name": "Pollinations Classic text API",
+   "privacy": "Prompts may be logged/used per Pollinations terms; synthetic questions only.",
+   "trust_weight": 0.5,
+   "verified": "2026-12-20: /models HTTP 200 (1 anonymous model, openai-fast) but chat returned HTTP 400 'Invalid model or alias openai/gpt-6-luna:classic' on GET and POST, and 402 with Retry-After when spaced <45s. Currently broken upstream; health-check before use, fallback only."
+  },
+  {
+   "auth": "none (api_key unused) or free token",
+   "base_url": "https://api.llm7.io/v1",
+   "documented_limit": "No free limit published (limits page 404 since Nov 2026); pay-as-you-go is the published model",
+   "id": "llm7-keyless",
+   "min_interval_sec_per_model": 20,
+   "models": [
+    "gpt-oss:20b",
+    "codestral-latest",
+    "gemma-3-27b",
+    "mistral-Nemo-Instruct-2407"
+   ],
+   "name": "LLM7.io gateway (keyless)",
+   "privacy": "Community gateway; assume prompts visible to operator/upstreams. Synthetic only.",
+   "trust_weight": 0.45,
+   "verified": "2026-12-20: /models HTTP 200; codestral-latest HTTP 400 model_unavailable; gpt-oss:20b HTTP 429 quota_exceeded retry_after=11473s on first keyless chat. Unreliable; last-resort only, long backoff."
+  },
+  {
+   "auth": "anonymous key 0000000000 (officially documented)",
+   "base_url": "https://oai.aihorde.net/v1",
+   "documented_limit": "No quota; priority queue, anonymous = lowest priority, may be restricted under load",
+   "id": "ai-horde-anonymous",
+   "min_interval_sec_per_model": 60,
+   "models": [],
+   "name": "AI Horde (anonymous volunteer network)",
+   "privacy": "Prompts run on volunteer hardware \u2014 assume readable by strangers. Synthetic/public questions ONLY, never personal data.",
+   "trust_weight": 0.4,
+   "verified": "2026-12-20: heartbeat HTTP 200, text model pool live (dynamic). Generation not tested (async queue); optional slow background teacher, disabled by default."
+  }
+ ],
+ "local": [
+  {
+   "auth": "none",
+   "base_url": "http://127.0.0.1:11434/v1",
+   "id": "ollama-local",
+   "note": "Wicked730 self-study + local teachers; fully private, no quota. Final fallback.",
+   "trust_weight": 0.6,
+   "models": [
+    "wicked730"
+   ]
+  }
+ ],
+ "notes": "Keyless teachers are verified by live test (docs/keyless-teachers.md). Router respects documented limits; never rotate identities/IPs to evade limits \u2014 rotation is across providers/models within each provider's published per-model limit.",
+ "verified_on": "2026-12-20"
+}

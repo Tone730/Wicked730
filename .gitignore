@@ -8,3 +8,5 @@ __pycache__/
 knowledge/dist/
 data/exports/
 adapters/out/
+
+learning/autonomous/state/

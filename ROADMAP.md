@@ -12,6 +12,9 @@ AbyssCode. Local-first. All other models remain usable alongside it.
       12 knowledge packs, curriculum, self-teaching
 - [x] v0.0.4 Release packaging: versioning, HF/Ollama prep, benchmark
       template, community kit
+- [x] v0.0.5 Autonomous 24/7 teacher learning: verified keyless teachers
+      (OVH primary + backups, failover), daemon, weighted curriculum,
+      coverage tracking
 
 ## Next
 - [ ] v0.1 First adapter training (persona/tool-calling) on seed + Rafael

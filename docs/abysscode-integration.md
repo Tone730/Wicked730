@@ -35,3 +35,15 @@
     idle time (learning/self-teaching.md, loop.yaml budgets).
 16. Knowledge packs ship with app (12 packs); RAG retrieval tagged by
     skill; pack updates via research sprints land as digest + diff.
+
+## Round 5 additions — autonomous 24/7 teacher learning
+17. Daemon control panel: start/pause/resume autonomous learning, mode
+    (always-on/scheduled/manual), budget caps, approval gate for training.
+18. Teacher status: health/quota/cooldown per teacher (learning/teachers.json),
+    failover alerts, re-verify button, add free-tier keys (encrypted).
+19. Learning activity feed + coverage map: topics learned, frontier
+    covered/pending, weakest skills, growth metrics (daemon --coverage).
+20. Curriculum weights UI: common-build/tools/breadth/frontier/generalist
+    sliders (learning/curriculum-topics.json); weakness drills from evals.
+21. Privacy panel: what leaves the machine (synthetic questions only by
+    default), per-teacher data notes, personal-data toggle default off.

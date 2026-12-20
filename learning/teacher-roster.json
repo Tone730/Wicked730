@@ -84,14 +84,12 @@
    "id": "free-keyless",
    "weight": 0.5,
    "teachers": [
-    "Pollinations",
-    "Hugging Face Inference/Spaces",
-    "OpenRouter free",
-    "Google AI Studio free",
-    "Cloudflare Workers AI",
-    "GitHub Models",
-    "WebLLM in-app",
-    "Transformers.js"
+    "OVHcloud anonymous (primary, verified 2026-12-20)",
+    "Pollinations Classic (fallback, broken upstream 2026-12-20)",
+    "LLM7 keyless (last resort)",
+    "AI Horde anonymous (opt-in)",
+    "Groq/Cerebras/OpenRouter-free/Google AI Studio/Scaleway (free-tier keys)",
+    "WebLLM/Transformers.js in-app"
    ],
    "learn": [
     "free-model strengths",
@@ -103,7 +101,8 @@
     "quality variance",
     "endpoint churn"
    ],
-   "verify_first": true
+   "verify_first": true,
+   "registry": "learning/teachers.json + docs/keyless-teachers.md"
   },
   {
    "id": "local",
