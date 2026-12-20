@@ -1,7 +1,7 @@
 # Security lab methodology (own systems / lab / CTF / defense)
 
 ## Enumeration order
-1. Scope + permission first: only systems Rafael owns or is authorized to test.
+1. Scope + permission first: only systems John owns or is authorized to test.
 2. Passive recon: DNS records, cert transparency, headers, tech fingerprint, public docs.
 3. Active discovery: host/service enumeration (nmap safe scripts), version detection.
 4. Service deep-dive: SMB/LDAP/SNMP/DNS/HTTP enumeration, directory discovery on own sites.
@@ -17,7 +17,7 @@ capa, Volatility, Frida, tshark.
 
 ## Defensive pairing
 Every offensive concept is learned with its detection: Sigma/YARA rules,
-log sources, hardening steps, ATT&CK mapping. Goal: Rafael's systems get
+log sources, hardening steps, ATT&CK mapping. Goal: John's systems get
 harder to attack, and lab/CTF skill grows.
 
 ## Reporting

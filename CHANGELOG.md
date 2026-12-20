@@ -30,7 +30,7 @@
   GitHub/CI, Windows), tools 25% (every AbyssCode tool), breadth 25%,
   frontier 10%, generalist 5% + corpus headings + weakness drills.
 - Privacy: synthetic questions only leave the machine by default; filter
-  blocks secrets/personal data; training promotion needs Rafael approval.
+  blocks secrets/personal data; training promotion needs John approval.
 - Tested: mock cycle + live OVH teacher/judge cycle end-to-end.
 
 ## v0.0.4 — 2026-12-20 (round 4: release + growth packaging)
@@ -39,7 +39,7 @@
 
 ## v0.0.3 — 2026-12-20 (round 3: total learning coverage)
 - Teacher roster: 10 teacher classes (frontier/open/fast/free/local/
-  abliterated/specialist/harnesses/council/Rafael) with trust weights,
+  abliterated/specialist/harnesses/council/John) with trust weights,
   per-class extraction prompts, disagreement learning.
 - Resource coverage matrix: every AbyssCode tool mapped to learning
   channels/kinds/skills; event taxonomy (25 channels, 12 kinds, 28 skills);

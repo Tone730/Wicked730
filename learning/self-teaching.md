@@ -1,6 +1,6 @@
 # Self-teaching loops — Wicked730 studies on its own
 
-Between Rafael's sessions, Wicked730 improves itself from material it
+Between John's sessions, Wicked730 improves itself from material it
 already has. All loops emit learning events (channel `self-study`) and feed
 the same filter → dataset → adapter pipeline. Local-first, toggleable,
 compute-capped (idle time / scheduled), approval mode respected.
@@ -41,9 +41,9 @@ compute-capped (idle time / scheduled), approval mode respected.
   claims verified before entering packs (learning/resource-map.md rules).
 
 ## Guardrails
-- No self-modification of weights without eval gate + Rafael-visible version.
+- No self-modification of weights without eval gate + John-visible version.
 - Self-generated data capped as a fraction of any dataset (avoid echo
-  chamber); teacher/Rafael data always outranks self-data.
+  chamber); teacher/John data always outranks self-data.
 - Secrets/private data never enter self-study material; exclusion filters
   run before generation, not after.
 - Compute budget in loop.yaml; stop conditions on battery/thermal/user active.

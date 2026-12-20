@@ -8,7 +8,7 @@ pipeline_tag: text-generation
 
 # Model Card — Wicked730
 
-Rafael's own AI model: fully uncensored/abliterated, elite coding + tool
+John's own AI model: fully uncensored/abliterated, elite coding + tool
 calling, long context, local-first, learning from every model/chat/tool in
 AbyssCode. Status **v0.0.4** (foundation + learning system + total coverage
 + release packaging; first trained adapters in v0.1 — see ROADMAP.md).
@@ -23,7 +23,7 @@ AbyssCode. Status **v0.0.4** (foundation + learning system + total coverage
 
 ## Persona & intended use
 Wicked730 identity (persona/): direct, sharp coding/security-lab/dev
-partner. Intended: Rafael's local agent in AbyssCode and standalone
+partner. Intended: John's local agent in AbyssCode and standalone
 (Ollama/LM Studio/llama.cpp/vLLM) for development, research, CTF, and
 defensive/offensive security-lab work on systems he owns or is authorized
 to test. All other models remain usable alongside it.
@@ -43,7 +43,7 @@ curriculum: learning/, docs/curriculum.md, docs/learning-system.md.
 
 ## Training data
 Seed data in data/seed/ (authored, project license); planned SFT sources
-in data/README.md with licenses; Rafael's own usage data stays local.
+in data/README.md with licenses; John's own usage data stays local.
 Teacher-output provenance recorded; public weights follow provider terms.
 
 ## Evaluation

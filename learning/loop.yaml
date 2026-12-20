@@ -1,7 +1,7 @@
 # Wicked730 continuous growth loop config
 collect:
   channels: [chat, shadow-chat, council, code, git, terminal, browser, document, vault, web, image, audio, video, media, design, osint, re, cve, connector, plugin, workflow, feedback, test-result, tool-trace, self-study]  # learning/event-taxonomy.json
-  approval_mode: false        # true = Rafael approves events before dataset use
+  approval_mode: false        # true = John approves events before dataset use
   exclude_patterns: ["api[_-]?key", "secret", "password", "token", "private key"]
 filter:
   dedup: exact+near           # scripts/distill_filter.py

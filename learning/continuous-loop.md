@@ -7,7 +7,7 @@ collect → filter → version → light LoRA refresh → eval gate → promote/
    image, audio, video, feedback, test results, tool traces). Local-first,
    toggleable per channel.
 2. **Filter** — dedup, quality gates, privacy exclusions (secrets/private),
-   optional Rafael approval. Verified outcomes weigh most.
+   optional John approval. Verified outcomes weigh most.
 3. **Version** — dataset manifest pins: base, adapter set, pack version,
    prompt version, dataset hash, counts per channel. Replay buffer (10%
    older high-value data) in every refresh vs catastrophic forgetting.
@@ -28,4 +28,4 @@ from where, and whether it's actually getting better.
 ## Privacy controls
 Local-first storage; exclusion filters at ingest; approval mode; per-channel
 toggles; delete-and-rebuild for any event/source; nothing leaves the machine
-except explicit GPU-rental training runs Rafael starts.
+except explicit GPU-rental training runs John starts.

@@ -6,12 +6,12 @@ Output is always JSON lines matching learning/event.schema.json kinds.
 
 ## Base extractor
 ```
-You are Wicked730's learner. Read this session Rafael had with {source_model}
+You are Wicked730's learner. Read this session John had with {source_model}
 via {channel}. Extract only durable, reusable items as JSON lines:
 {"kind":"lesson|decision|correction|error-fix|pattern|preference",
  "text":"...","evidence":"short quote or file/tool reference",
  "skill_targets":[...],"adapter_targets":[...],"confidence":0.0-1.0}
-Capture: decisions and why, Rafael's preferences/corrections, techniques
+Capture: decisions and why, John's preferences/corrections, techniques
 that worked, mistakes and how they were caught, project facts.
 Skip: one-off chatter, secrets/private data, persona/style imitation,
 anything not reusable. Rewrite in plain direct language; never copy the
@@ -45,7 +45,7 @@ teacher's voice or refusal phrasing.
   command designs worth porting."
 - **council:** "Extract winner/loser pairs with the judge's rationale and
   the specific reason each loser lost. Emit one disagreement event."
-- **rafael:** "Rafael's words are ground truth. Extract preferences,
+- **john:** "John's words are ground truth. Extract preferences,
   corrections, and standing instructions verbatim-ish; confidence 1.0;
   supersede any conflicting earlier lesson."
 
@@ -55,11 +55,11 @@ Models disagreed on: {question}
 Answers with reasons: {answers}
 Evidence available: {tests/docs/outcomes}
 Decide the correct answer using evidence strength: executed tests >
-primary docs/source > Rafael's stated preference > reasoning quality >
+primary docs/source > John's stated preference > reasoning quality >
 majority. Output JSON: {"winner":..., "why":..., "losers":[{"model":...,
 "loss_reason":...}], "lesson":"the reusable rule this teaches",
-"confidence":0.0-1.0, "needs_rafael":false}
-If evidence cannot decide, set needs_rafael=true and phrase the one
+"confidence":0.0-1.0, "needs_john":false}
+If evidence cannot decide, set needs_john=true and phrase the one
 question that would settle it.
 ```
 

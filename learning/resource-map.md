@@ -57,7 +57,7 @@ Model Foundry round. Learning is toggleable per channel, local-first.
 | Usage dashboard / costs | tool-trace | decision | cost routing | live (#13) |
 | Templates gallery / scaffolds | code | pattern | project starts | queued (U) |
 | Self-study (questions, weakness drills, sandbox practice) | self-study | lesson, error-fix, knowledge | all (curriculum) | this repo |
-| Feedback (thumbs/edits/accept-reject) | feedback | preference, correction | Rafael alignment | live |
+| Feedback (thumbs/edits/accept-reject) | feedback | preference, correction | John alignment | live |
 | Pictures anywhere (screenshots/photos/diagrams) | image | caption, knowledge | vision grounding | sidecar ready |
 | Audio/video anywhere | audio / video | transcript, caption | media understanding | pipeline ready |
 

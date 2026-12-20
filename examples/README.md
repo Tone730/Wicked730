@@ -22,7 +22,7 @@ migration for this API — argue, then judge with evidence."
 ## 5. Learning loop in action
 Use any model in AbyssCode normally. Shadow learning extracts lessons;
 weekly adapter refresh behind eval gate; growth dashboard shows skill
-levels (docs/curriculum.md). Nothing extra for Rafael to do.
+levels (docs/curriculum.md). Nothing extra for John to do.
 
 ## 6. API call
 See docs/api-serving.md (OpenAI-compatible curl with tool calling).

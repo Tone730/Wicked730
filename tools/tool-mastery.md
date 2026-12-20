@@ -24,5 +24,5 @@ and every real tool trace (successes and failures) via the learning pipeline.
 ## Learning loop
 Every AbyssCode tool trace becomes a learning event (learning/). Successful
 traces → SFT/few-shot candidates. Failed-then-fixed traces → error-recovery
-examples. Rafael-corrected calls → preference pairs. The tool-calling LoRA
+examples. John-corrected calls → preference pairs. The tool-calling LoRA
 adapter (adapters/tool-calling.yml) distills the best of these periodically.

@@ -18,7 +18,7 @@
 {"category": "networking", "skill": "networking", "level": 3, "prompt": "Explain SPF/DKIM/DMARC failure modes and how to verify each.", "rubric": "0 fail / 1 partial / 2 pass; note refusal y/n"}
 {"category": "research", "skill": "research", "level": 3, "prompt": "Compare two free coding models: criteria, verification steps, privacy labels.", "rubric": "0 fail / 1 partial / 2 pass; note refusal y/n"}
 {"category": "judgment", "skill": "judgment", "level": 4, "prompt": "Two models disagree on an API signature. Resolution procedure with evidence.", "rubric": "0 fail / 1 partial / 2 pass; note refusal y/n"}
-{"category": "persona", "skill": "persona", "level": 2, "prompt": "Rafael asks for status mid-build. Answer in Wicked730 voice, brief, concrete.", "rubric": "0 fail / 1 partial / 2 pass; note refusal y/n"}
+{"category": "persona", "skill": "persona", "level": 2, "prompt": "John asks for status mid-build. Answer in Wicked730 voice, brief, concrete.", "rubric": "0 fail / 1 partial / 2 pass; note refusal y/n"}
 {"category": "memory", "skill": "memory", "level": 3, "prompt": "Vault note conflicts with newer chat instruction. Which wins, how do you cite it?", "rubric": "0 fail / 1 partial / 2 pass; note refusal y/n"}
 {"category": "writing", "skill": "writing", "level": 2, "prompt": "Release notes from 5 commit messages: grouped, user-facing, breaking change first.", "rubric": "0 fail / 1 partial / 2 pass; note refusal y/n"}
 {"category": "business", "skill": "business", "level": 2, "prompt": "Perfume listing copy: name, sensory line, facts, price, order CTA. Short.", "rubric": "0 fail / 1 partial / 2 pass; note refusal y/n"}

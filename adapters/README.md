@@ -7,8 +7,8 @@ and merged into a release only after passing the eval gate.
 
 | Adapter | Learns | Data source | Config |
 |---|---|---|---|
-| persona | Wicked730 voice, Rafael's style/preferences | seed + accepted chats + corrections | persona.yml |
-| coding-style | Rafael's codebases: patterns, naming, structure | repos, git history, accepted diffs | coding-style.yml |
+| persona | Wicked730 voice, John's style/preferences | seed + accepted chats + corrections | persona.yml |
+| coding-style | John's codebases: patterns, naming, structure | repos, git history, accepted diffs | coding-style.yml |
 | security | lab methodology, enumeration/RE/vuln depth | security chats, CTF writeups, knowledge pack | security.yml |
 | tool-calling | AbyssCode tool mastery + error recovery | tool traces, corrected calls | tool-calling.yml |
 

@@ -1,6 +1,6 @@
 # DeepSeek catalog expansion (verified 2026-12-20)
 
-Rafael direction 2026-12-20: "add a lot more deepseek models and try to
+John direction 2026-12-20: "add a lot more deepseek models and try to
 re create a deepseek model aswell". Honest framing: **recreate = our own
 derivative built from DeepSeek's open weights** (persona + adapters +
 distillation + abliteration on top), not DeepSeek's private training
@@ -69,7 +69,7 @@ Apache-2.0 Qwen base) — strongest local DeepSeek-style reasoning that
 fits a 24-32GB GPU; 14b tag (~9GB) for 12-16GB cards.
 Authentic-architecture alternate: DeepSeek-Coder-V2-Lite-Instruct
 (true DeepSeek MoE, 2.4B active = very fast) — abliterate ourselves
-(training/abliteration/) if Rafael wants the genuine DeepSeek arch;
+(training/abliteration/) if John wants the genuine DeepSeek arch;
 weights under DeepSeek Model License, so derivative publishing needs
 that license attached. Hosted V4.1-Flash/V4-Pro remain teachers via
 providers. See docs/family.md.

@@ -20,13 +20,13 @@ drills (learning/self-teaching.md) generate targeted data.
 - **Stage 4 — Teacher & researcher (v1):** research with citations,
   curriculum self-generation, distillation quality (teaches smaller models),
   disagreement resolution accuracy.
-- **Stage 5 — Rafael's second brain (v1+):** anticipates project needs,
+- **Stage 5 — John's second brain (v1+):** anticipates project needs,
   cross-project transfer, business ops, planning horizon weeks not minutes.
 
 ## Skill tree (level = can do reliably, verified)
 | Skill | L1 | L3 | L5 | Stage target |
 |---|---|---|---|---|
-| persona | identity/style | adapts depth to Rafael | anticipates format needs | 0→L3 |
+| persona | identity/style | adapts depth to John | anticipates format needs | 0→L3 |
 | coding | correct snippets | multi-file features + tests | architecture-level builds | 1→L3, 2→L4 |
 | tool-calling | valid single calls | multi-tool chains + recovery | plans chains, parallelizes safely | 0→L2, 2→L4 |
 | debugging | reads stack traces | hypothesis-driven isolation | predicts failure classes | 1→L3 |

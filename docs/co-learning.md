@@ -9,7 +9,7 @@ teaching all three; the models also teach each other locally.
   mode), rotating topic weights from learning/curriculum-topics.json.
 - Cross-judging: each model grades the other two against a rubric;
   external teacher (OVHcloud keyless primary, secured backups) judges
-  ties. Evidence order: tests > docs > Rafael > judge.
+  ties. Evidence order: tests > docs > John > judge.
 - Winners → shared SFT pool; losers → preference pairs (existing
   disagreement learning). Shared events file + shared vault memory:
   every lesson tagged with source model + teacher class + weight.
@@ -52,14 +52,14 @@ teaching all three; the models also teach each other locally.
   external teacher calls reuse the daemon's router/privacy filter.
 - Daemon extension spec: multi-model rotation (one student per cycle
   slot + council slots), peer-teacher roster entries (each family model
-  is a teacher class for the others, weight below Rafael/council,
+  is a teacher class for the others, weight below John/council,
   above free keyless), shared events with model tags, per-model
   adapter queues. Daemon config changes land with AbyssCode panel
-  round; config.json interval tuning by Rafael's session is untouched.
+  round; config.json interval tuning by John's session is untouched.
 - Schedule default: nightly council (phase 1), specialty blocks on
   alternating nights (phase 2), teach-back weekly (phase 3), all
   within existing daily request budgets; pause/resume like daemon.
 - Approvals: data collection automatic; adapter training, promotion,
-  and publishing require Rafael approval (unchanged). Privacy:
+  and publishing require John approval (unchanged). Privacy:
   synthetic questions only to external free teachers; peer lessons,
   chats, vault, code, pictures never leave the machine by default.

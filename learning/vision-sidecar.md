@@ -24,7 +24,7 @@ screenshot/diagram/UI/photo → sidecar produces {caption, OCR text, structured
 facts (UI elements, error text, diagram nodes/edges, code in image)} →
 learning event (channel image, kind caption) → memory/embeddings + dataset
 candidate. Screenshots of errors pair with the eventual fix = error-fix data.
-Design/UI images → design lessons. Photos → context memory with Rafael's note.
+Design/UI images → design lessons. Photos → context memory with John's note.
 
 ## Audio/video
 Audio → Whisper (whisper.cpp / faster-whisper, local) transcript with

@@ -1,6 +1,6 @@
 # Teacher roster — learn from every model AbyssCode can run
 
-Rafael's goal (2026-12-20): Wicked730 learns from **every model and chat and
+John's goal (2026-12-20): Wicked730 learns from **every model and chat and
 all the tools and resources we have**. This roster maps every teacher class
 AbyssCode has (merged PRs #2–#14 + queued rounds D–AG) to what Wicked730
 extracts from it, how much to trust it, and how disagreements become data.
@@ -8,8 +8,8 @@ Machine-readable twin: `teacher-roster.json`. Extraction prompts:
 `extraction-prompts.md`.
 
 ## Rules that apply to every teacher
-1. **Outcome beats reputation.** Verified result (tests pass, Rafael merged,
-   tool succeeded) > Rafael acceptance > judge score > raw output. A weak
+1. **Outcome beats reputation.** Verified result (tests pass, John merged,
+   tool succeeded) > John acceptance > judge score > raw output. A weak
    model's verified-correct answer outranks a strong model's unverified one.
 2. **Attribution always.** Every event records `source_model` + provider +
    date. Public weight release checks provider terms (see distillation.md).
@@ -32,7 +32,7 @@ OpenAI GPT family, Anthropic Claude family, Google Gemini family, xAI Grok.
 - Watch: verbosity, over-hedging, persona bleed, cost — distill, don't imitate.
 
 ### 2. Strong open / value cloud (weight 0.8)
-DeepSeek (chat + reasoner + coder), Kimi/Moonshot, Qwen cloud, GLM (via other providers; Z.ai direct is not free — payment demanded at signup, Rafael-verified 2026-12-20),
+DeepSeek (chat + reasoner + coder), Kimi/Moonshot, Qwen cloud, GLM (via other providers; Z.ai direct is not free — payment demanded at signup, John-verified 2026-12-20),
 MiniMax, Mistral, Cohere, Perplexity Sonar (research/citations).
 - Learn: DeepSeek reasoning traces + FIM completion patterns; Kimi
   long-context + agentic tool use; Qwen coder patterns (same family as base —
@@ -92,7 +92,7 @@ Council mode (2–5 models), debate mode, judge synthesis, benchmark runs.
 - Learn: winner = chosen, losers = rejected; judge rationale = lesson;
   disagreement itself = signal (see below). Highest-value data per token.
 
-### 10. Rafael (weight 1.0, ground truth)
+### 10. John (weight 1.0, ground truth)
 Corrections, merges, thumbs, edits, "do it this way" instructions.
 - Learn: preferences, style, priorities, project facts. Overrides all teachers.
 
@@ -101,11 +101,11 @@ When models disagree (council split, judge conflict, Wicked730 vs teacher,
 teacher vs test outcome):
 1. Capture the full set: question, each answer, each model's stated reasons.
 2. Resolve by strongest available evidence: run the code/tests > check docs/
-   source > Rafael decision > judge model > majority. Record resolution +
+   source > John decision > judge model > majority. Record resolution +
    evidence as a `disagreement` event (event-taxonomy.json).
 3. Winner → SFT/preference-chosen; losers → preference-rejected with the
    *reason* they lost attached (wrong API, missed edge case, stale info…).
 4. Unresolvable → queue as self-study question (self-teaching.md) or ask
-   Rafael once, in batch, never one-by-one.
+   John once, in batch, never one-by-one.
 5. Track per-teacher win rates by domain; recalibrate weights monthly.
    Persistent disagreement in a domain = curriculum weakness signal.

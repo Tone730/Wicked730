@@ -6,7 +6,7 @@
 ![context](https://img.shields.io/badge/context-262K-orange)
 ![local](https://img.shields.io/badge/local--first-Ollama%20%7C%20llama.cpp%20%7C%20vLLM-black)
 
-Rafael's own AI model: fully uncensored/abliterated, elite coding + tool calling, long context, local-first, and designed to grow from his projects, conversations, and Obsidian vault.
+John's own AI model: fully uncensored/abliterated, elite coding + tool calling, long context, local-first, and designed to grow from his projects, conversations, and Obsidian vault.
 
 > Status: **v0.0.6 — Wicked730 family + co-learning** (2026-12-20). Three models that learn together, specialize, then teach each other: Wicked730 (coding/tools), Wicked730-Deep (reasoning/research, recreated from DeepSeek's open R1-distill abliterated weights), Wicked730-Vision (vision/generalist) — docs/family.md, docs/co-learning.md, docs/deepseek-catalog.md. Previously v0.0.5 autonomous 24/7 teacher learning. Verified keyless teachers (OVHcloud anonymous primary + backups) teach Wicked730 around the clock via learning/autonomous/daemon.py; see docs/keyless-teachers.md. Wicked730 v0 = verified abliterated base + persona/Modelfile + training/eval pipeline + front-loaded capability (knowledge packs, prompt modules, few-shot, tool mastery, LoRA adapters) + a learning system that grows from chats with any model, code, terminal, documents, vault, pictures, audio/video, and feedback — so training stays light and rare (docs/learning-system.md). No weights are trained in this repo yet, and nothing here touches AbyssCode — integration is planned separately (docs/abysscode-integration.md). All other models remain usable alongside Wicked730.
 
@@ -36,7 +36,7 @@ LM Studio / llama.cpp / vLLM presets: serving/.
 1. v0 (this repo): base + persona + serving + seed data + eval suite.
 2. v0+learning (this repo): knowledge packs, prompt modules/few-shot, tool mastery, LoRA adapter configs, shadow learning + distillation + vision sidecar + continuous loop with runnable pipeline scripts.
 3. Round 3 (this repo): teacher roster (every model class + weights + disagreement learning), resource coverage matrix + event taxonomy (25 channels), knowledge packs 4->12 (47 chunks), seed/few-shot/eval expansion, curriculum skill tree, self-teaching loops.
-4. v0.1: first adapter refreshes (persona/tool-calling) on seed + Rafael data exports — adapters/ + training/ configs ready; eval-gated.
+4. v0.1: first adapter refreshes (persona/tool-calling) on seed + John data exports — adapters/ + training/ configs ready; eval-gated.
 5. v0.2: merge proven adapters, re-abliteration check, GGUF quantize (Q4_K_M/Q5_K_M/Q8_0), publish weights (HF) + Ollama.
 6. Round 4 (this repo): versioning, changelog, HF/Ollama publishing prep, benchmark template, community kit, public roadmap (ROADMAP.md).
 7. Round 5 (this repo): keyless teacher registry + autonomous learning daemon (redundant teachers, failover, 24/7 curriculum: common-build/tools/breadth/frontier/generalist, coverage tracking).

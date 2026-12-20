@@ -1,6 +1,6 @@
 # Learning pipeline — every input becomes growth
 
-Everything Rafael does in AbyssCode can feed Wicked730: chats with any model,
+Everything John does in AbyssCode can feed Wicked730: chats with any model,
 code, terminal, documents, vault, pictures, audio/video, feedback, test
 results. This folder holds the schemas, channel designs, and runnable
 data-processing scripts. AbyssCode hooks emit learning events; these scripts
@@ -20,5 +20,5 @@ datasets (for cheap adapter refreshes).
 - `scripts/growth_metrics.py` — counts per channel/adapter, dataset growth, eval history
 
 Privacy: local-first. Exclusion filters (secrets, private data) run at ingest;
-approval mode holds events until Rafael approves; anything can be deleted and
+approval mode holds events until John approves; anything can be deleted and
 datasets rebuilt without it.

@@ -1,5 +1,5 @@
 # Base selection research (2026-12-20, verified via HF/Ollama listings)
-Criteria: elite coding, tool calling, long context, uncensored/abliterated, permissive license, runnable/trainable by Rafael (24GB-class GPU / 32GB RAM, or cloud rental).
+Criteria: elite coding, tool calling, long context, uncensored/abliterated, permissive license, runnable/trainable by John (24GB-class GPU / 32GB RAM, or cloud rental).
 
 | Candidate | Size/context | License | Uncensored | Verdict |
 |---|---|---|---|---|

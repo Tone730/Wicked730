@@ -20,7 +20,7 @@ pack = edit Markdown + re-run the builder (minutes, CPU). No GPU, no training.
 
 ## Growing packs
 Any learning event (learning/) tagged `knowledge` can be promoted into a pack:
-shadow lessons, vault notes, research digests, doc extracts. Rafael approves
+shadow lessons, vault notes, research digests, doc extracts. John approves
 promotions in approval mode. Packs are versioned with the dataset manifest
 (learning/scripts/dataset_version.py) so a model version knows which pack
 version it shipped with.

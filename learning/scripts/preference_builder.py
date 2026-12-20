@@ -3,7 +3,7 @@
 
 Sources: correction (fixed vs original), council-winner (winner vs losers),
 thumbs (up vs down on same prompt), teacher-vs-wicked730, test-pass-vs-fail.
-Verified outcomes weigh 3x, Rafael acceptance 2x, thumbs 1x.
+Verified outcomes weigh 3x, John acceptance 2x, thumbs 1x.
 
 Usage: python3 preference_builder.py events.jsonl -o pairs.jsonl
 """

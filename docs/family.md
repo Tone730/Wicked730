@@ -1,6 +1,6 @@
 # Wicked730 family — three models that learn together (2026-12-20)
 
-Rafael: "build and make 2-3 different models and have them start
+John: "build and make 2-3 different models and have them start
 learning off each other then later on they will learn separate task and
 then come back and teach each other". This is that design. All three
 are derivatives of open weights (persona + adapters + distillation);
@@ -21,7 +21,7 @@ Authentic DeepSeek-arch alternate for Deep (Coder-V2-Lite MoE,
 self-abliterate) documented in docs/deepseek-catalog.md.
 Machine-readable roster: family/family.json.
 
-Run today (Rafael's GPU):
+Run today (John's GPU):
 ```bash
 ollama pull huihui_ai/deepseek-r1-abliterated:32b   # or :14b
 ollama create wicked730-deep -f family/wicked730-deep/Modelfile
@@ -39,7 +39,7 @@ Ollama only — peer teaching never leaves the machine).
 - **Phase 1 — learn together.** Shared curriculum (existing weighted
   topics); all three answer the same synthetic questions (council),
   cross-judge each other + external teacher judge, disagreement
-  learning picks winners by evidence (tests > docs > Rafael > judge).
+  learning picks winners by evidence (tests > docs > John > judge).
   Shared events + shared vault memory; every model sees every lesson.
 - **Phase 2 — specialize.** Separate curricula: Wicked730 = coding/
   tools/common-build; Deep = reasoning/research/math/security analysis;
@@ -52,7 +52,7 @@ Ollama only — peer teaching never leaves the machine).
   the teacher's specialty without regressing its own. Then loop:
   phases repeat at higher difficulty (curriculum skill tree L1-L5).
 
-Promotion gates unchanged: eval-gated, Rafael approves training/
+Promotion gates unchanged: eval-gated, John approves training/
 promotion/publishing. Privacy unchanged: only synthetic curriculum
 questions go to free external teachers; peer teaching, chats, vault,
 code, pictures stay local.

@@ -5,7 +5,7 @@ Standalone stdlib. Mock mode (default) simulates a council cycle with
 deterministic scoring so the pipeline is testable without a GPU.
 Live mode calls local Ollama only (peer teaching never leaves the
 machine); external teacher calls stay with learning/autonomous/daemon.py
-and its privacy filter. Training/promotion require Rafael approval;
+and its privacy filter. Training/promotion require John approval;
 this script only produces events/datasets and gate reports.
 
 Usage:
@@ -57,7 +57,7 @@ def council(models, n):
         winner, losers = ranked[0], ranked[1:]
         events.append({"kind": "council", "topic": topic, "question": q,
                        "answers": answers, "winner": winner["model"],
-                       "evidence_order": "tests > docs > Rafael > judge"})
+                       "evidence_order": "tests > docs > John > judge"})
         sft.append({"source_model": winner["model"], "topic": topic,
                     "prompt": q, "completion": winner["answer"]})
         for lo in losers:
@@ -124,7 +124,7 @@ def main():
     for e in events: wins[e["winner"]] = wins.get(e["winner"], 0) + 1
     print(f"mock council: {len(events)} questions, wins={wins}, "
           f"sft={len(sft)}, prefs={len(prefs)} -> {a.out}")
-    print("live mode: local Ollama peer teaching; training/promotion need Rafael approval")
+    print("live mode: local Ollama peer teaching; training/promotion need John approval")
 
 if __name__ == "__main__":
     main()

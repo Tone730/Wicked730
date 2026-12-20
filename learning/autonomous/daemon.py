@@ -5,7 +5,7 @@ Constantly learns on its own: generates curriculum questions, asks verified
 keyless/free teacher APIs (learning/teachers.json), verifies answers with a
 second teacher (judge), and appends learning events compatible with
 learning/scripts/distill_filter.py. Data collection is automatic; adapter
-training/promotion still requires Rafael approval by default.
+training/promotion still requires John approval by default.
 
 Privacy: only synthetic curriculum questions leave the machine. A privacy
 filter blocks secrets/personal patterns. Local data (chats/vault/code) is
@@ -39,7 +39,7 @@ SECRET_PATTERNS = [
     r"(?i)(api[_-]?key|secret|password|passwd|token)\s*[:=]\s*\S+",
     r"[\w.+-]+@[\w-]+\.[\w.]+",            # email
     r"\b(?:\d[ -]*?){13,16}\b",             # card-like
-    r"(?i)\b(rafael|siramadas)\b.*\b(address|phone|email|password)\b",
+    r"(?i)\b(john|siramadas)\b.*\b(address|phone|email|password)\b",
 ]
 
 MAX_COOLDOWN_SEC = 1800  # hard cap: no teacher/model ever cools down >30 min
@@ -389,7 +389,7 @@ def run_cycle(cfg, state, router):
                             "requests_today": state.total_today()}) + "\n")
     print(f"cycle {state.data['cycles']}: wrote {written} events -> {out_path}")
     print("next: python3 ../scripts/distill_filter.py state/events.jsonl -o state/sft.jsonl"
-          "  (adapter training/promotion requires Rafael approval: "
+          "  (adapter training/promotion requires John approval: "
           f"{cfg.get('approval_required_for_training', True)})")
     return written
 

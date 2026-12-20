@@ -28,4 +28,4 @@
 ## Shell / PowerShell
 - Quote variables; `set -euo pipefail` in bash scripts; check exit codes of pipelines.
 - PowerShell: objects not text; `-ErrorAction Stop` where failure matters; execution policy awareness on Windows.
-- Cross-platform scripts: detect OS, path separators, line endings; test on Rafael's Windows reality, not just Linux.
+- Cross-platform scripts: detect OS, path separators, line endings; test on John's Windows reality, not just Linux.

@@ -4,21 +4,21 @@
 dated third-party trackers citing them (Nov–Dec 2026 checks). Free tiers change
 fast — re-verify limits on the provider page before depending on any number here.
 
-> **Correction 2026-12-20 (Rafael, firsthand):** Z.ai was originally ranked
+> **Correction 2026-12-20 (John, firsthand):** Z.ai was originally ranked
 > #1 here as permanently free based on its published $0 Flash pricing.
-> Rafael tried signing up the same day and reports: "Payment right away no
+> John tried signing up the same day and reports: "Payment right away no
 > free options." Z.ai is therefore moved to not-actually-free below and
 > removed from the shortlist, teacher bench, and AbyssCode preset spec.
 > Cloudflare / NVIDIA / Cohere move up. Trust the signup flow over the
 > pricing page.
 >
-> **Correction 2026-12-20 (Rafael, firsthand):** SambaNova was ranked #6
-> here as tiny-but-no-card. Rafael tried signing up the same day and
+> **Correction 2026-12-20 (John, firsthand):** SambaNova was ranked #6
+> here as tiny-but-no-card. John tried signing up the same day and
 > reports it asks for payment. SambaNova is therefore moved to
 > not-actually-free below and removed from the shortlist, teacher bench,
 > and AbyssCode free-preset spec.
 >
-> **Status 2026-12-20:** Rafael paused key signups to focus on actual
+> **Status 2026-12-20:** John paused key signups to focus on actual
 > development. Secured + verified bench: OVHcloud keyless (primary),
 > Groq, Google Gemini, OpenRouter, Cloudflare Workers AI. NVIDIA NIM,
 > Cohere, and Baseten keys are secured; verification was still in flight
@@ -34,10 +34,10 @@ AI Horde opt-in. See `docs/keyless-teachers.md`.
 
 ---
 
-## Ranked shortlist — worth Rafael's time (top 6)
+## Ranked shortlist — worth John's time (top 6)
 
 ### 1. Cloudflare Workers AI — daily free allowance, best privacy
-- **Signup:** https://dash.cloudflare.com/sign-up (Rafael already has a
+- **Signup:** https://dash.cloudflare.com/sign-up (John already has a
   Cloudflare account connected in Muse) → Workers AI page →
   "Use REST API" → Create a Workers AI API Token; also copy the **Account ID**
   (second value, goes in the URL).
@@ -137,13 +137,13 @@ as a daily LLM API. Token format `r8_…`.
 
 | Provider | Card? | Free offer | OpenAI-compat base | Verdict |
 |---|---|---|---|---|
-| Z.ai GLM | **Yes — payment demanded at signup** | Published $0 Flash pricing, but Rafael's firsthand signup 2026-12-20: "Payment right away no free options" | `api.z.ai/api/paas/v4` | ❌ Not actually free — do not sign up |
+| Z.ai GLM | **Yes — payment demanded at signup** | Published $0 Flash pricing, but John's firsthand signup 2026-12-20: "Payment right away no free options" | `api.z.ai/api/paas/v4` | ❌ Not actually free — do not sign up |
 | Cloudflare Workers AI | No | 10K Neurons/day | `api.cloudflare.com/client/v4/accounts/{id}/ai/v1` | ✅ 1 |
 | NVIDIA NIM | No (maybe SMS) | 40 RPM prototyping | `integrate.api.nvidia.com/v1` | ✅ 2 |
 | Cohere Trial | No | 1,000 calls/mo | `api.cohere.com/compatibility/v1` | ✅ 3 |
 | Baseten | No | ~$30 one-time (amount unpublished) | `inference.baseten.co/v1` | ✅ 4 |
 | Nebius Builder | No | $25 Token Factory + $25 Tavily + $25 cloud, 90d | `api.tokenfactory.nebius.com/v1` | ✅ 5 |
-| SambaNova | **Yes — payment asked at signup** | Docs claimed 20 RPD/model free tier, but Rafael's firsthand signup 2026-12-20 asked for payment | `api.sambanova.ai/v1` | ❌ Not actually free — do not sign up |
+| SambaNova | **Yes — payment asked at signup** | Docs claimed 20 RPD/model free tier, but John's firsthand signup 2026-12-20 asked for payment | `api.sambanova.ai/v1` | ❌ Not actually free — do not sign up |
 | Pollinations key | No | ~3 Quest Pollen via quests | `gen.pollinations.ai/v1` | ✅ 6 |
 | Replicate | No | One-time free runs, media models | native API | Bonus only |
 | Fireworks | No | $1 starter, 10 RPM, then suspended | `api.fireworks.ai/inference/v1` | Tiny one-off; already in AbyssCode |
@@ -154,7 +154,7 @@ as a daily LLM API. Token format `r8_…`.
 | GitHub Models | — | **RETIRED 2026-07-30** (official changelog; closed to new customers 2026-06-16). Playground/catalog/inference API/BYOK gone for everyone | was `models.github.ai` | ❌ Dead — remove from AbyssCode |
 | Mistral La Plateforme | Prepaid required | Free API tier removed early Nov 2026; keys return HTTP 402 until credits/paid plan | `api.mistral.ai/v1` | ❌ Not free |
 | Hugging Face Inference | Credits required | Free accounts get no monthly inference credits; calls 402 until purchased (PRO $9/mo incl. $2 credits) | `router.huggingface.co/v1` | ❌ Token useful for downloads only |
-| ModelScope | Real-name (mainland) | Daily Magicube credits, but requires binding Alibaba Cloud China account + real-name verification | `api-inference.modelscope.cn/v1` | ❌ Blocked for Rafael |
+| ModelScope | Real-name (mainland) | Daily Magicube credits, but requires binding Alibaba Cloud China account + real-name verification | `api-inference.modelscope.cn/v1` | ❌ Blocked for John |
 | Chutes | Prepaid | No free tier since 2026-03-15 (official FAQ) | `llm.chutes.ai/v1` | ❌ |
 | Kluster AI | — | Inference API shut down / pivoted to code review | — | ❌ Dead |
 | DeepInfra | **Card/prepay required** | Official docs: add card or pre-pay or can't use services; "$5 signup" claims are third-party only | `api.deepinfra.com/v1/openai` | ❌ Not free |
@@ -211,7 +211,7 @@ Add new presets:
 
 Fix/remove:
 - **Remove/disable GitHub Models preset** — retired 2026-07-30; endpoint dead.
-- Mark Z.ai and SambaNova (payment asked at signup, Rafael-verified 2026-12-20), Mistral, Hugging Face Inference, Chutes, Kluster, DeepInfra, Novita,
+- Mark Z.ai and SambaNova (payment asked at signup, John-verified 2026-12-20), Mistral, Hugging Face Inference, Chutes, Kluster, DeepInfra, Novita,
   Hyperbolic, Together, Venice, Lambda, Crusoe, Parasail, GMI, Scaleway,
   ModelScope, LLM7-key as **not free / card required** in the catalog so
   nobody wastes signup time. Dead endpoints must not ship as "free".
@@ -223,9 +223,9 @@ rate-limit-aware rotation/failover without context loss, privacy label.
 ## Secure-capture readiness (for parent agent)
 
 All shortlist keys are Bearer tokens except Cloudflare (Bearer + non-secret
-Account ID second value). Present one signup at a time; Rafael pastes the same
+Account ID second value). Present one signup at a time; John pastes the same
 key into AbyssCode Settings → Connection. Keys never in chat.
-**Paused 2026-12-20** per Rafael — development focus; remaining shortlist
+**Paused 2026-12-20** per John — development focus; remaining shortlist
 (Nebius, Pollinations key) only when he asks to resume signups.
 
 Sources: official pages/docs for GitHub (changelog 2026-07-01/07-30),

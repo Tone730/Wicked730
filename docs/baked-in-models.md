@@ -2,7 +2,7 @@
 
 **Verified 2026-12-20** (primary sources: provider docs + live minimal tests,
 Ollama library/namespace tag pages, Hugging Face model cards/LICENSE files,
-WebLLM/wllama/Transformers.js upstream). Rafael's direction: way more than 8
+WebLLM/wllama/Transformers.js upstream). John's direction: way more than 8
 keyless no-signup models, more abliterated/uncensored baked in usable right
 away, a few open-sourced models, Qwen featured, lots more DeepSeek.
 
@@ -59,7 +59,7 @@ API), playgrounds requiring sign-in+key (NVIDIA, Groq, Together, Fireworks,
 Cohere, Cloudflare), account coding products (Cursor/Windsurf/Copilot free
 tiers), HF Inference (token+credits now), institution-restricted gateways,
 OpenCode free endpoint (another product's tier). Z.ai + SambaNova: payment
-at signup (Rafael-verified, see `free-model-providers.md`).
+at signup (John-verified, see `free-model-providers.md`).
 
 **Router order:** OVHcloud → Kilo → BlockRun (retry) → JarvisClaw →
 Pollinations → VLM Run → flm → LLM7 → AI Horde (opt-in) → local. Vireonix
@@ -310,7 +310,7 @@ Hunyuan/ERNIE-Base (territory/output bans), Kimi K2, Falcon/StarCoder/BLOOM.
 
 ---
 
-## 5. Featured: Qwen (Rafael: "definitely add and use it")
+## 5. Featured: Qwen (John: "definitely add and use it")
 
 **Yes — Apache-2.0 open-weights** (not fully open-source: no training data/
 recipe). Qwen3 generation all Apache-2.0 incl. 235B-A22B and 480B Coder.

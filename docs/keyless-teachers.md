@@ -1,6 +1,6 @@
 # Keyless / free teacher APIs — research + live verification (2026-12-20)
 
-Goal (Rafael): a keyless free API Wicked730 can connect to so it constantly
+Goal (John): a keyless free API Wicked730 can connect to so it constantly
 learns and grows on its own, automatically. Registry: `learning/teachers.json`.
 Daemon: `learning/autonomous/daemon.py`.
 

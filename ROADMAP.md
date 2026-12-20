@@ -1,6 +1,6 @@
 # Wicked730 public roadmap
 
-Rafael's own uncensored/abliterated coding + security-lab model, built on
+John's own uncensored/abliterated coding + security-lab model, built on
 open weights, learning from every model, chat, tool, and resource in
 AbyssCode. Local-first. All other models remain usable alongside it.
 
@@ -21,7 +21,7 @@ AbyssCode. Local-first. All other models remain usable alongside it.
       (docs/family.md, docs/co-learning.md)
 
 ## Next
-- [ ] v0.1 First adapter training (persona/tool-calling) on seed + Rafael
+- [ ] v0.1 First adapter training (persona/tool-calling) on seed + John
       data exports; eval-gated; publish GGUF + Ollama
 - [ ] AbyssCode integration: picker entry, learning hooks, growth dashboard
 - [ ] v0.2 Merged weights + re-abliteration check + benchmark report

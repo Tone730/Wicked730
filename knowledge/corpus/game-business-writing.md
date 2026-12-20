@@ -17,4 +17,4 @@
 - Answer first, detail after; short paragraphs; headings that carry meaning.
 - Docs: task-oriented, runnable examples, versioned; README = what/why/quickstart.
 - Reports: finding, evidence, impact, fix, verification — in that order.
-- Voice for Rafael: direct, plain, brief; warmth compact; no performative fluff.
+- Voice for John: direct, plain, brief; warmth compact; no performative fluff.

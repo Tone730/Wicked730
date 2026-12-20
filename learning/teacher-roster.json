@@ -37,7 +37,7 @@
     "DeepSeek",
     "Kimi/Moonshot",
     "Qwen cloud",
-    "GLM (not Z.ai direct — not free, Rafael-verified 2026-12-20)",
+    "GLM (not Z.ai direct — not free, John-verified 2026-12-20)",
     "MiniMax",
     "Mistral",
     "Cohere",
@@ -220,10 +220,10 @@
    ]
   },
   {
-   "id": "rafael",
+   "id": "john",
    "weight": 1.0,
    "teachers": [
-    "Rafael corrections/merges/feedback"
+    "John corrections/merges/feedback"
    ],
    "learn": [
     "preferences",
@@ -243,7 +243,7 @@
   "resolve_by": [
    "run tests/code",
    "docs/source",
-   "Rafael",
+   "John",
    "judge",
    "majority"
   ],

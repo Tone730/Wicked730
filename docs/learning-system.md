@@ -1,6 +1,6 @@
 # Wicked730 Learning System — grow from everything, train as little as possible
 
-Rafael's direction (2026-12-20): front-load as much capability as possible so
+John's direction (2026-12-20): front-load as much capability as possible so
 training time stays small; multiple ways of learning; learn/analyze whenever
 other working models are used; grow off chats, pictures, and every type of
 input possible.
@@ -23,7 +23,7 @@ high-value data, in small adapters, on a schedule — never giant retrains.
 
 ```mermaid
 flowchart TD
-    subgraph Sources["Every input Rafael touches"]
+    subgraph Sources["Every input John touches"]
         CH[Chats - all models incl. council]
         CO[Code / repos / git history]
         TE[Terminal sessions + errors/fixes]
@@ -48,7 +48,7 @@ flowchart TD
     VA --> IN
     FB --> IN
     TR --> IN
-    IN --> FI[Filter: dedup, quality, privacy exclusions, Rafael approval mode]
+    IN --> FI[Filter: dedup, quality, privacy exclusions, John approval mode]
     FI --> MEM[(Memory + knowledge packs - RAG, instant)]
     FI --> DS[(Versioned datasets: SFT / preference / replay buffer)]
     MEM --> W730[Wicked730 answering with prompt modules + few-shot + RAG]
@@ -88,7 +88,7 @@ collect → filter → version dataset → light LoRA refresh → eval gate →
 promote/rollback. Details + config: `learning/continuous-loop.md`,
 `learning/loop.yaml`. Forgetting protection: replay buffer mixes a slice of
 older high-value data into every refresh. Privacy: local-first, exclusion
-filters, optional Rafael-approval mode before anything enters a dataset.
+filters, optional John-approval mode before anything enters a dataset.
 
 ## Training-time savings, concretely
 

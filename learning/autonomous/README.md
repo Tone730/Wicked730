@@ -1,6 +1,6 @@
 # Autonomous learning daemon — 24/7 teacher-powered growth (round 5)
 
-Wicked730 learns constantly on its own, apart from learning from Rafael's
+Wicked730 learns constantly on its own, apart from learning from John's
 chats: verified keyless/free teacher APIs teach it around the clock.
 
 ## Teacher redundancy (no single point of failure)
@@ -26,7 +26,7 @@ router fails over), `--status`, `--coverage`. Registry + evidence:
   current skills) + knowledge-corpus questions + weakness drills.
 - Pacing: requests spread across the day within documented limits, slower
   at night, aggressive caching (same question never asked twice), daily
-  budget caps. Background priority: never blocks Rafael's own use; local
+  budget caps. Background priority: never blocks John's own use; local
   fallback is idle-only self-study.
 - Resume after restart: state/cursor/quota/coverage persist in `state/`.
 - Pause/resume: `daemon.py --pause|--resume` (or AbyssCode toggle later).
@@ -44,7 +44,7 @@ python3 daemon.py --once --mock       # offline test
 python3 daemon.py --status|--coverage|--reverify|--pause|--resume
 python3 ../scripts/distill_filter.py state/events.jsonl -o state/sft.jsonl
 ```
-Data collection is automatic. Adapter training/promotion requires Rafael
+Data collection is automatic. Adapter training/promotion requires John
 approval by default (`approval_required_for_training: true`).
 
 Privacy: synthetic curriculum questions only leave the machine; secrets/
