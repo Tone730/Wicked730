@@ -11,6 +11,19 @@ fast — re-verify limits on the provider page before depending on any number he
 > removed from the shortlist, teacher bench, and AbyssCode preset spec.
 > Cloudflare / NVIDIA / Cohere move up. Trust the signup flow over the
 > pricing page.
+>
+> **Correction 2026-12-20 (Rafael, firsthand):** SambaNova was ranked #6
+> here as tiny-but-no-card. Rafael tried signing up the same day and
+> reports it asks for payment. SambaNova is therefore moved to
+> not-actually-free below and removed from the shortlist, teacher bench,
+> and AbyssCode free-preset spec.
+>
+> **Status 2026-12-20:** Rafael paused key signups to focus on actual
+> development. Secured + verified bench: OVHcloud keyless (primary),
+> Groq, Google Gemini, OpenRouter, Cloudflare Workers AI. NVIDIA NIM,
+> Cohere, and Baseten keys are secured; verification was still in flight
+> at pause time (connector docs not yet showing verified test calls) —
+> treat as secured, verification pending until confirmed.
 
 Goal: free, no-card, quick-signup model APIs like Groq / Google AI Studio /
 OpenRouter, usable day-to-day in AbyssCode and as Wicked730 backup teachers.
@@ -21,7 +34,7 @@ AI Horde opt-in. See `docs/keyless-teachers.md`.
 
 ---
 
-## Ranked shortlist — worth Rafael's time (top 7)
+## Ranked shortlist — worth Rafael's time (top 6)
 
 ### 1. Cloudflare Workers AI — daily free allowance, best privacy
 - **Signup:** https://dash.cloudflare.com/sign-up (Rafael already has a
@@ -100,19 +113,7 @@ AI Horde opt-in. See `docs/keyless-teachers.md`.
 - **Ease:** Medium (form + verification, possible review wait).
   **Regular use:** 90-day burst; Tavily credit also feeds AbyssCode research.
 
-### 6. SambaNova Cloud — tiny but truly no-card
-- **Signup:** https://cloud.sambanova.ai/apis — create account, create key
-  (shown once).
-- **Card:** No payment method linked = free tier (official rate-limit docs;
-  plans page wording conflicts — real signup settles it).
-- **Free:** **20 RPM / 20 RPD / 200K tokens/day per model**. Free-table models
-  as of 2026-12-01: `gpt-oss-120b`, `gemma-4-31B-it` only (DeepSeek/Llama
-  left SambaCloud in Nov 2026). All models labeled Preview/evaluation.
-- **OpenAI-compatible:** Yes — base `https://api.sambanova.ai/v1`.
-- **Ease:** High signup, low daily value (~40 requests/day total).
-  AbyssCode PR #12 already has the provider; update its free-model list.
-
-### 7. Pollinations key tier (Quest Pollen) — media + variety
+### 6. Pollinations key tier (Quest Pollen) — media + variety
 - **Signup:** https://enter.pollinations.ai/keys — sign in with GitHub/Google,
   create secret key (`sk_…`, budget/expiry/model allowlist supported).
 - **Card:** No for Quest Pollen. Free balance comes from setup quests
@@ -142,8 +143,8 @@ as a daily LLM API. Token format `r8_…`.
 | Cohere Trial | No | 1,000 calls/mo | `api.cohere.com/compatibility/v1` | ✅ 3 |
 | Baseten | No | ~$30 one-time (amount unpublished) | `inference.baseten.co/v1` | ✅ 4 |
 | Nebius Builder | No | $25 Token Factory + $25 Tavily + $25 cloud, 90d | `api.tokenfactory.nebius.com/v1` | ✅ 5 |
-| SambaNova | No | 20 RPD/model × 2 models | `api.sambanova.ai/v1` | ✅ 6 |
-| Pollinations key | No | ~3 Quest Pollen via quests | `gen.pollinations.ai/v1` | ✅ 7 |
+| SambaNova | **Yes — payment asked at signup** | Docs claimed 20 RPD/model free tier, but Rafael's firsthand signup 2026-12-20 asked for payment | `api.sambanova.ai/v1` | ❌ Not actually free — do not sign up |
+| Pollinations key | No | ~3 Quest Pollen via quests | `gen.pollinations.ai/v1` | ✅ 6 |
 | Replicate | No | One-time free runs, media models | native API | Bonus only |
 | Fireworks | No | $1 starter, 10 RPM, then suspended | `api.fireworks.ai/inference/v1` | Tiny one-off; already in AbyssCode |
 | SiliconFlow | No card, but ID verification | $1 global credit; ¥0 models behind real-name verification (foreign passports not accepted online) | `api.siliconflow.com/v1` | ⚠️ Friction; skip unless wanted |
@@ -183,7 +184,6 @@ Pollinations/LLM7/AI Horde → local self-study. Add, in order, once keys exist:
 4. **Baseten + Nebius credits** — spend-down flagship bursts (GLM-5.3,
    DeepSeek, Kimi) for evals/distillation sprints before expiry; Nebius
    90-day clock starts at issuance, so claim when ready to use.
-5. **SambaNova** — last-resort 40 req/day trickle.
 
 Router rules: per-provider health check + cooldown on 429, Retry-After
 backoff, quota/budget tracking per provider, privacy label per teacher
@@ -195,7 +195,7 @@ free teachers by default.
 ## AbyssCode catalog spec (stack rounds)
 
 Already present (update badges/limits/models/privacy labels, don't duplicate):
-Cloudflare (account-ID field exists), NVIDIA NIM, Cohere, SambaNova,
+Cloudflare (account-ID field exists), NVIDIA NIM, Cohere,
 DeepInfra, Novita, Hyperbolic, Together, Fireworks, Venice, Pollinations.
 
 Add new presets:
@@ -211,7 +211,7 @@ Add new presets:
 
 Fix/remove:
 - **Remove/disable GitHub Models preset** — retired 2026-07-30; endpoint dead.
-- Mark Z.ai (payment demanded at signup, Rafael-verified 2026-12-20), Mistral, Hugging Face Inference, Chutes, Kluster, DeepInfra, Novita,
+- Mark Z.ai and SambaNova (payment asked at signup, Rafael-verified 2026-12-20), Mistral, Hugging Face Inference, Chutes, Kluster, DeepInfra, Novita,
   Hyperbolic, Together, Venice, Lambda, Crusoe, Parasail, GMI, Scaleway,
   ModelScope, LLM7-key as **not free / card required** in the catalog so
   nobody wastes signup time. Dead endpoints must not ship as "free".
@@ -225,6 +225,8 @@ rate-limit-aware rotation/failover without context loss, privacy label.
 All shortlist keys are Bearer tokens except Cloudflare (Bearer + non-secret
 Account ID second value). Present one signup at a time; Rafael pastes the same
 key into AbyssCode Settings → Connection. Keys never in chat.
+**Paused 2026-12-20** per Rafael — development focus; remaining shortlist
+(Nebius, Pollinations key) only when he asks to resume signups.
 
 Sources: official pages/docs for GitHub (changelog 2026-07-01/07-30),
 Cloudflare (data-usage updated 2026-10-16), NVIDIA FAQ, Cohere rate limits,
