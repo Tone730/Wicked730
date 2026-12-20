@@ -66,6 +66,7 @@ class State:
         self.data.setdefault("cycles", 0)
         self.data.setdefault("events_written", 0)
         self.data.setdefault("topic_cursor", 0)
+        self.data.setdefault("model_cursor", {})  # teacher -> next model index (persisted rotation)
         self.data.setdefault("coverage", {})  # skill -> {events, verified, last}
         self.data.setdefault("alerts", [])
         # Repair stale state from the old cooldown bug (Retry-After was honored
@@ -99,7 +100,9 @@ class TeacherRouter:
                       if t in self.teachers and t not in cfg.get("disabled_teachers", [])]
         self.cache_dir = HERE / cfg.get("cache_dir", "state/cache")
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        self.model_cursor = {}
+        # Rotation cursor persisted in state so restarts resume mid-rotation
+        # instead of hammering model #1 again.
+        self.model_cursor = state.data.setdefault("model_cursor", {})
 
     def _available(self, t):
         h = self.state.data["health"].get(t["id"], {})
@@ -129,8 +132,17 @@ class TeacherRouter:
     def _cache_put(self, key, val):
         (self.cache_dir / (key + ".json")).write_text(json.dumps(val))
 
-    def ask(self, prompt, system="You are a precise teacher. Answer concretely with steps/code and pitfalls."):
-        """Ask teachers in fallback order. Returns dict or None."""
+    def ask(self, prompt, system="You are a precise teacher. Answer concretely with steps/code and pitfalls.",
+            exclude_teacher=None):
+        """Ask teachers in fallback order. Returns dict or None.
+
+        Auto-rotation (John, 2026-12-20): the SAME question immediately
+        moves to the next model on any rate-limit/capacity/per-model error,
+        tries every healthy model in a provider, then rotates to the next
+        provider — a single 429 never drops a question or waits a cycle.
+        Only provider-wide auth errors (401/403) skip the rest of a provider.
+        exclude_teacher (judge use) is tried last, so a model doesn't grade
+        itself when another teacher is available."""
         ok, reason = privacy_check(prompt, self.cfg.get("allow_personal_data_to_teachers", False))
         if not ok:
             return {"error": f"privacy filter: {reason}", "teacher": None}
@@ -145,27 +157,38 @@ class TeacherRouter:
                     f"Mock teacher answer for: {prompt[:120]} — steps: 1) define, 2) implement, 3) test. Pitfall: skipping verification.")
             ans = {"teacher": "mock", "model": "mock-1", "trust_weight": 0.5, "text": text}
             self._cache_put(cache_key, ans); return ans
-        for tid in self.order:
+        order = [t for t in self.order if t != exclude_teacher] + \
+                ([exclude_teacher] if exclude_teacher in self.order else [])
+        trail = []  # rotation log: every model tried for this question
+        for tid in order:
             t = self.teachers[tid]
             if not self._available(t): continue
             model = self._pick_model(t)
             if t.get("models") and not model: continue
-            text = latency = None; last_err = None
-            # Rotate across models on per-model errors (e.g. OVH 2 req/min
-            # per model): one model 429ing must not cool down the provider.
-            for _attempt in range(min(8, max(1, len(t.get("models") or [1])))):
+            text = latency = None; last_err = None; provider_wide = False
+            # Try EVERY healthy model in the provider (OVH 17, Kilo 14, ...)
+            # before rotating to the next provider. Any per-model error —
+            # 429/rate-limit, capacity, 5xx, timeout, empty — immediately
+            # moves to the next model for this same question.
+            for _attempt in range(max(1, len(t.get("models") or [1]))):
                 if not model: break
                 try:
                     text, latency = self._call(t, model, prompt, system); break
                 except Exception as e:
                     last_err = e
+                    trail.append(f"{tid}/{model}: {str(e)[:60]}")
+                    print(f"  ↻ rotate {tid}/{model} -> next model ({str(e)[:60]})")
                     self.state.data["last_call"][f"{tid}/{model}"] = time.time()
                     self._record_model_fail(t, model, e)
-                    if any(k in str(e) for k in ("429","401","400","404","unavailable","empty completion","unexpected response","capacity")):
-                        model = self._pick_model(t); continue  # per-model limit: next model
-                    break
+                    if any(k in str(e) for k in ("401", "403")):
+                        provider_wide = True; break  # auth: whole provider out
+                    model = self._pick_model(t); continue
             if text is None:
-                self._record_fail(t, last_err or RuntimeError("no model available")); continue
+                # Per-model 429s cool down only those models; never punish
+                # the whole provider (its other models may be healthy).
+                if provider_wide or not t.get("models"):
+                    self._record_fail(t, last_err or RuntimeError("no model available"))
+                continue
             self.state.quota_add(tid)
             self.state.data["last_call"][f"{tid}/{model}"] = time.time()
             h = self.state.data["health"].setdefault(tid, {"ok": 0, "fail": 0})
@@ -173,10 +196,14 @@ class TeacherRouter:
             h["fail_streak"] = 0; h.pop("cooldown_until", None)
             h.get("model_cooldowns", {}).pop(model, None)
             ans = {"teacher": tid, "model": model, "trust_weight": t.get("trust_weight", 0.5),
-                   "text": text, "latency_sec": round(latency, 2)}
+                   "text": text, "latency_sec": round(latency, 2),
+                   "attempts": len(trail) + 1, "rotation_trail": trail}
             self._cache_put(cache_key, ans)
+            self.state.save()  # persist cursor/cooldowns immediately
             return ans
-        return {"error": "no teacher available (limits/cooldowns/keys)", "teacher": None}
+        self.state.save()
+        return {"error": "no teacher available (limits/cooldowns/keys)",
+                "teacher": None, "rotation_trail": trail}
 
     def _backoff(self, e, streak):
         """Minutes-scale backoff, hard-capped at MAX_COOLDOWN_SEC (30m).
@@ -304,11 +331,14 @@ def curriculum_questions(cfg, state, n):
     state.data["topic_cursor"] = cursor + n
     return qs
 
-def judge(router, question, answer):
+def judge(router, question, answer, exclude_teacher=None):
     prompt = ("Grade this teacher answer for correctness and usefulness to an advanced coding agent. "
               "Reply ONLY as JSON: {\"pass\": true/false, \"score\": 0-10, \"reason\": \"short\"}\n\n"
               f"QUESTION:\n{question}\n\nANSWER:\n{answer[:4000]}")
-    r = router.ask(prompt, system="You are a strict grader. JSON only.")
+    # Judge rotates through models/providers exactly like ask(), preferring
+    # a different teacher than the one that produced the answer.
+    r = router.ask(prompt, system="You are a strict grader. JSON only.",
+                   exclude_teacher=exclude_teacher)
     if not r or r.get("error"): return None
     m = re.search(r"\{.*\}", r["text"], re.S)
     if not m: return None
@@ -329,7 +359,8 @@ def run_cycle(cfg, state, router):
         if not ans or ans.get("error"):
             print(f"  ! no teacher for [{q['skill']}]: {ans.get('error') if ans else 'none'}")
             continue
-        verdict = judge(router, q["question"], ans["text"]) if cfg.get("verify_with_judge") else None
+        verdict = judge(router, q["question"], ans["text"],
+                        exclude_teacher=ans.get("teacher")) if cfg.get("verify_with_judge") else None
         passed = bool(verdict and verdict.get("pass"))
         event = {
             "id": hashlib.sha256((q["question"] + ans["text"]).encode()).hexdigest()[:16],
