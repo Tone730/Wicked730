@@ -1,0 +1,258 @@
+{
+ "format": "wicked730-teacher-roster/v1",
+ "rules": [
+  "outcome>acceptance>judge>raw",
+  "attribution always",
+  "style is not truth",
+  "mistakes are data",
+  "weights recalibrated from win rates"
+ ],
+ "classes": [
+  {
+   "id": "frontier-cloud",
+   "weight": 0.9,
+   "teachers": [
+    "OpenAI GPT",
+    "Anthropic Claude",
+    "Google Gemini",
+    "xAI Grok"
+   ],
+   "learn": [
+    "reasoning",
+    "planning",
+    "review depth",
+    "tool discipline",
+    "boundary calibration"
+   ],
+   "watch": [
+    "verbosity",
+    "hedging",
+    "persona bleed"
+   ]
+  },
+  {
+   "id": "open-value-cloud",
+   "weight": 0.8,
+   "teachers": [
+    "DeepSeek",
+    "Kimi/Moonshot",
+    "Qwen cloud",
+    "GLM/Z.ai",
+    "MiniMax",
+    "Mistral",
+    "Cohere",
+    "Perplexity Sonar"
+   ],
+   "learn": [
+    "reasoning traces",
+    "FIM",
+    "long-context agency",
+    "coder patterns",
+    "citations"
+   ],
+   "watch": [
+    "trace length",
+    "format drift"
+   ]
+  },
+  {
+   "id": "fast-inference",
+   "weight": 0.7,
+   "teachers": [
+    "Groq",
+    "Cerebras",
+    "SambaNova",
+    "NVIDIA NIM",
+    "Together",
+    "Fireworks",
+    "Hyperbolic",
+    "Novita",
+    "DeepInfra",
+    "Featherless"
+   ],
+   "learn": [
+    "speed tricks",
+    "routing lessons",
+    "compound agents",
+    "transcripts"
+   ],
+   "watch": [
+    "small-model hallucination"
+   ]
+  },
+  {
+   "id": "free-keyless",
+   "weight": 0.5,
+   "teachers": [
+    "Pollinations",
+    "Hugging Face Inference/Spaces",
+    "OpenRouter free",
+    "Google AI Studio free",
+    "Cloudflare Workers AI",
+    "GitHub Models",
+    "WebLLM in-app",
+    "Transformers.js"
+   ],
+   "learn": [
+    "free-model strengths",
+    "failure modes",
+    "fallback behavior"
+   ],
+   "watch": [
+    "retention/training on prompts",
+    "quality variance",
+    "endpoint churn"
+   ],
+   "verify_first": true
+  },
+  {
+   "id": "local",
+   "weight": 0.6,
+   "teachers": [
+    "Ollama",
+    "LM Studio",
+    "vLLM",
+    "llama.cpp",
+    "LocalAI",
+    "Jan",
+    "KoboldCpp"
+   ],
+   "learn": [
+    "size-class limits",
+    "quant effects",
+    "small-model prompting",
+    "offline workflows"
+   ],
+   "watch": [
+    "confabulation"
+   ]
+  },
+  {
+   "id": "uncensored-abliterated",
+   "weight_lab": 0.7,
+   "weight_general": 0.4,
+   "teachers": [
+    "Dolphin",
+    "Hermes",
+    "WizardLM Uncensored",
+    "MythoMax",
+    "abliterated Qwen/Llama/Gemma/Mistral/Phi/DeepSeek/GLM",
+    "Venice",
+    "Abliteration.ai"
+   ],
+   "learn": [
+    "direct lab answers",
+    "persona directness",
+    "unlock prompts"
+   ],
+   "watch": [
+    "roleplay tuning",
+    "tool-call validity"
+   ]
+  },
+  {
+   "id": "specialist-modality",
+   "weight": 0.8,
+   "teachers": [
+    "Qwen VL sidecar",
+    "frontier vision",
+    "Pollinations image",
+    "AUTOMATIC1111",
+    "ComfyUI",
+    "Whisper",
+    "TTS",
+    "embeddings/rerankers"
+   ],
+   "learn": [
+    "caption/OCR",
+    "design critique",
+    "image prompts",
+    "retrieval judgments"
+   ],
+   "watch": [
+    "domain-only trust"
+   ]
+  },
+  {
+   "id": "agent-harnesses",
+   "weight": 0.8,
+   "teachers": [
+    "OpenCode/olliEcode",
+    "Claude Code",
+    "Codex CLI",
+    "Gemini CLI",
+    "Aider",
+    "Cline",
+    "Roo Code",
+    "Continue",
+    "Cursor",
+    "Windsurf",
+    "Kilo Code",
+    "Crush",
+    "AbyssCode specialist agents"
+   ],
+   "learn": [
+    "workflows",
+    "delegation",
+    "checkpoints",
+    "skill design",
+    "error recovery"
+   ],
+   "watch": [
+    "non-transferable quirks"
+   ]
+  },
+  {
+   "id": "council",
+   "weight": 1.0,
+   "teachers": [
+    "council mode",
+    "debate mode",
+    "judge synthesis",
+    "benchmarks"
+   ],
+   "learn": [
+    "winners/losers",
+    "judge rationale",
+    "disagreement signal"
+   ],
+   "watch": [
+    "judge bias"
+   ]
+  },
+  {
+   "id": "rafael",
+   "weight": 1.0,
+   "teachers": [
+    "Rafael corrections/merges/feedback"
+   ],
+   "learn": [
+    "preferences",
+    "style",
+    "priorities",
+    "project facts"
+   ],
+   "watch": []
+  }
+ ],
+ "disagreement": {
+  "capture": [
+   "question",
+   "answers",
+   "reasons"
+  ],
+  "resolve_by": [
+   "run tests/code",
+   "docs/source",
+   "Rafael",
+   "judge",
+   "majority"
+  ],
+  "outputs": [
+   "sft winner",
+   "preference pair with loss reason",
+   "self-study question"
+  ],
+  "recalibrate": "monthly win rates by domain"
+ }
+}

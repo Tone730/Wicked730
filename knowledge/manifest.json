@@ -1,1 +1,164 @@
-{"embedding":{"chunk_overlap_tokens":64,"chunk_tokens":512,"index_format":"chunks.jsonl: {id, pack, title, heading_path, text, tokens_est, tags}","recommended":["nomic-embed-text","mxbai-embed-large","bge-m3"]},"format":"wicked730-knowledge-packs/v1","growth_sources":["shadow lessons","vault notes","research digests","doc extracts","error/fix triples"],"packs":[{"file":"corpus/coding-cheatsheet.md","id":"coding","license":"project","source":"authored seed","task_types":["coding","review","refactor"],"title":"Coding patterns & gotchas"},{"file":"corpus/security-lab-methodology.md","id":"security-lab","license":"project","source":"authored seed","task_types":["security","ctf","enumeration","reverse-engineering","vuln-research"],"title":"Security lab methodology"},{"file":"corpus/debugging-playbook.md","id":"debugging","license":"project","source":"authored seed","task_types":["debugging","coding"],"title":"Debugging playbook"},{"file":"corpus/tool-use-patterns.md","id":"tool-use","license":"project","source":"authored seed","task_types":["tool-calling","agent"],"title":"Tool-use patterns"}]}
+{
+ "embedding": {
+  "chunk_overlap_tokens": 64,
+  "chunk_tokens": 512,
+  "index_format": "chunks.jsonl: {id, pack, title, heading_path, text, tokens_est, tags}",
+  "recommended": [
+   "nomic-embed-text",
+   "mxbai-embed-large",
+   "bge-m3"
+  ]
+ },
+ "format": "wicked730-knowledge-packs/v1",
+ "growth_sources": [
+  "shadow lessons",
+  "vault notes",
+  "research digests",
+  "doc extracts",
+  "error/fix triples"
+ ],
+ "packs": [
+  {
+   "file": "corpus/coding-cheatsheet.md",
+   "id": "coding",
+   "license": "project",
+   "source": "authored seed",
+   "task_types": [
+    "coding",
+    "review",
+    "refactor"
+   ],
+   "title": "Coding patterns & gotchas"
+  },
+  {
+   "file": "corpus/security-lab-methodology.md",
+   "id": "security-lab",
+   "license": "project",
+   "source": "authored seed",
+   "task_types": [
+    "security",
+    "ctf",
+    "enumeration",
+    "reverse-engineering",
+    "vuln-research"
+   ],
+   "title": "Security lab methodology"
+  },
+  {
+   "file": "corpus/debugging-playbook.md",
+   "id": "debugging",
+   "license": "project",
+   "source": "authored seed",
+   "task_types": [
+    "debugging",
+    "coding"
+   ],
+   "title": "Debugging playbook"
+  },
+  {
+   "file": "corpus/tool-use-patterns.md",
+   "id": "tool-use",
+   "license": "project",
+   "source": "authored seed",
+   "task_types": [
+    "tool-calling",
+    "agent"
+   ],
+   "title": "Tool-use patterns"
+  },
+  {
+   "file": "corpus/languages-frameworks.md",
+   "id": "languages-frameworks",
+   "license": "project",
+   "source": "authored seed (original summaries)",
+   "task_types": [
+    "coding",
+    "review"
+   ],
+   "title": "Languages & frameworks cheat sheet"
+  },
+  {
+   "file": "corpus/re-enumeration-cve.md",
+   "id": "re-enumeration-cve",
+   "license": "project",
+   "source": "authored seed (original summaries)",
+   "task_types": [
+    "reverse-engineering",
+    "enumeration",
+    "vuln-research",
+    "security"
+   ],
+   "title": "RE, enumeration, CVE knowledge"
+  },
+  {
+   "file": "corpus/design-ui.md",
+   "id": "design-ui",
+   "license": "project",
+   "source": "authored seed (original summaries)",
+   "task_types": [
+    "design",
+    "web-dev"
+   ],
+   "title": "Design & UI patterns"
+  },
+  {
+   "file": "corpus/devops-databases.md",
+   "id": "devops-databases",
+   "license": "project",
+   "source": "authored seed (original summaries)",
+   "task_types": [
+    "devops",
+    "sql",
+    "data"
+   ],
+   "title": "DevOps & databases"
+  },
+  {
+   "file": "corpus/game-business-writing.md",
+   "id": "game-business-writing",
+   "license": "project",
+   "source": "authored seed (original summaries)",
+   "task_types": [
+    "game-dev",
+    "business",
+    "writing"
+   ],
+   "title": "Game dev, business, writing"
+  },
+  {
+   "file": "corpus/ai-agents-models.md",
+   "id": "ai-agents-models",
+   "license": "project",
+   "source": "authored seed (original summaries)",
+   "task_types": [
+    "judgment",
+    "tool-calling",
+    "research"
+   ],
+   "title": "AI agents & models knowledge"
+  },
+  {
+   "file": "corpus/data-apis.md",
+   "id": "data-apis",
+   "license": "project",
+   "source": "authored seed (original summaries)",
+   "task_types": [
+    "data",
+    "coding"
+   ],
+   "title": "Data & APIs"
+  },
+  {
+   "file": "corpus/osint-networking.md",
+   "id": "osint-networking",
+   "license": "project",
+   "source": "authored seed (original summaries)",
+   "task_types": [
+    "osint",
+    "networking",
+    "security"
+   ],
+   "title": "OSINT & networking"
+  }
+ ]
+}

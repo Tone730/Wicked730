@@ -1,1 +1,197 @@
-{"$schema":"http://json-schema.org/draft-07/schema#","properties":{"adapter_targets":{"items":{"enum":["persona","coding-style","security","tool-calling"]},"type":"array"},"channel":{"enum":["chat","shadow-chat","council","code","git","terminal","document","vault","web","image","audio","video","feedback","test-result","tool-trace"]},"content":{"description":"channel-specific payload: {prompt, response} | {text} | {diff} | {command, output, exit_code} | {caption, ocr, image_ref} | {transcript, timestamps} | {chosen, rejected}","type":"object"},"id":{"type":"string"},"kind":{"enum":["qa-pair","lesson","decision","correction","error-fix","preference","knowledge","trace","caption","transcript"]},"privacy":{"default":"ok","enum":["ok","review","exclude"]},"project":{"type":["string","null"]},"signals":{"properties":{"accepted":{"type":"boolean"},"corrected":{"type":"boolean"},"tests_passed":{"type":"boolean"},"thumbs":{"enum":["up","down",null]},"verified":{"type":"boolean"}},"type":"object"},"source_model":{"description":"model that produced the content, if any (teacher for distillation)","type":["string","null"]},"tags":{"items":{"type":"string"},"type":"array"},"ts":{"format":"date-time","type":"string"}},"required":["id","ts","channel","kind","content"],"title":"Wicked730 learning event","type":"object"}
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "properties": {
+  "adapter_targets": {
+   "items": {
+    "enum": [
+     "persona",
+     "coding-style",
+     "security",
+     "tool-calling"
+    ]
+   },
+   "type": "array"
+  },
+  "channel": {
+   "enum": [
+    "audio",
+    "browser",
+    "chat",
+    "code",
+    "connector",
+    "council",
+    "cve",
+    "design",
+    "document",
+    "feedback",
+    "git",
+    "image",
+    "media",
+    "osint",
+    "plugin",
+    "re",
+    "self-study",
+    "shadow-chat",
+    "terminal",
+    "test-result",
+    "tool-trace",
+    "vault",
+    "video",
+    "web",
+    "workflow"
+   ]
+  },
+  "content": {
+   "description": "channel-specific payload: {prompt, response} | {text} | {diff} | {command, output, exit_code} | {caption, ocr, image_ref} | {transcript, timestamps} | {chosen, rejected}",
+   "type": "object"
+  },
+  "id": {
+   "type": "string"
+  },
+  "kind": {
+   "enum": [
+    "caption",
+    "correction",
+    "decision",
+    "disagreement",
+    "error-fix",
+    "knowledge",
+    "lesson",
+    "pattern",
+    "preference",
+    "qa-pair",
+    "trace",
+    "transcript"
+   ]
+  },
+  "privacy": {
+   "default": "ok",
+   "enum": [
+    "ok",
+    "review",
+    "exclude"
+   ]
+  },
+  "project": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "signals": {
+   "properties": {
+    "accepted": {
+     "type": "boolean"
+    },
+    "corrected": {
+     "type": "boolean"
+    },
+    "tests_passed": {
+     "type": "boolean"
+    },
+    "thumbs": {
+     "enum": [
+      "up",
+      "down",
+      null
+     ]
+    },
+    "verified": {
+     "type": "boolean"
+    },
+    "judge_score": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "type": "object"
+  },
+  "source_model": {
+   "description": "model that produced the content, if any (teacher for distillation)",
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "tags": {
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "ts": {
+   "format": "date-time",
+   "type": "string"
+  },
+  "skill_targets": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "coding",
+     "tool-calling",
+     "debugging",
+     "review",
+     "git",
+     "shell",
+     "web-dev",
+     "data",
+     "sql",
+     "devops",
+     "security-lab",
+     "enumeration",
+     "reverse-engineering",
+     "vuln-research",
+     "detection",
+     "osint",
+     "networking",
+     "design",
+     "media",
+     "game-dev",
+     "mobile",
+     "research",
+     "writing",
+     "business",
+     "planning",
+     "judgment",
+     "persona",
+     "memory"
+    ]
+   }
+  },
+  "resource": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "AbyssCode resource that emitted the event (resource-map.md row)"
+  },
+  "teacher_class": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "teacher-roster.json class id"
+  },
+  "teacher_weight": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "verify_first": {
+   "type": "boolean",
+   "default": false
+  }
+ },
+ "required": [
+  "id",
+  "ts",
+  "channel",
+  "kind",
+  "content"
+ ],
+ "title": "Wicked730 learning event",
+ "type": "object"
+}

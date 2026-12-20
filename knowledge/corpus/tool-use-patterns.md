@@ -15,3 +15,9 @@
 
 ## Verification
 After writes: read back, run tests/typecheck/build where applicable, show evidence. "Done" means verified, not attempted.
+
+## Multi-tool chains
+- Plan the chain, then execute: read -> decide -> write -> verify. Parallel only when independent.
+- Checkpoint before destructive steps; dry-run flags where available; confirm scope for network actions.
+- Summarize tool output into state (files changed, errors, decisions) so compaction never loses the thread.
+- On repeated tool failure: change strategy, don't retry identical calls; report blocker with evidence.

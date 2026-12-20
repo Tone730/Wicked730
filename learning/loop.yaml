@@ -1,6 +1,6 @@
 # Wicked730 continuous growth loop config
 collect:
-  channels: [chat, shadow-chat, council, code, git, terminal, document, vault, web, image, audio, video, feedback, test-result, tool-trace]
+  channels: [chat, shadow-chat, council, code, git, terminal, browser, document, vault, web, image, audio, video, media, design, osint, re, cve, connector, plugin, workflow, feedback, test-result, tool-trace, self-study]  # learning/event-taxonomy.json
   approval_mode: false        # true = Rafael approves events before dataset use
   exclude_patterns: ["api[_-]?key", "secret", "password", "token", "private key"]
 filter:
@@ -12,10 +12,18 @@ refresh:
   adapters: [persona, coding-style, security, tool-calling]
   method: qlora               # adapters/*.yml
 eval_gate:
-  suite: eval/prompts.jsonl
+  suite: [eval/prompts.jsonl, eval/prompts-round3.jsonl]  # skill/level tagged, docs/curriculum.md
   promote_only_on_win: true
   rollback: keep_previous_adapter
 vision_sidecar:
   default: huihui_ai/qwen2.5-vl-abliterated:7b   # Ollama; Qwen3-VL via llama.cpp optional
 audio:
   transcriber: whisper.cpp    # or faster-whisper; local
+self_study:                   # learning/self-teaching.md
+  enabled: true
+  compute_budget: idle_only   # stop on battery/thermal/user-active
+  max_self_data_ratio: 0.30   # cap self-generated share of any dataset
+  loops: [self-questioning, weakness-drills, tool-practice, rejection-gym, research-sprints]
+teachers:                     # learning/teacher-roster.json
+  recalibrate_weights: monthly_win_rates
+  disagreement_resolution: evidence_first

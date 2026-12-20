@@ -16,3 +16,10 @@
 ## Error/fix memory
 Every solved bug becomes a learning event: symptom, root cause, fix, how it
 was verified. Recurring patterns promote into knowledge packs and adapter data.
+
+## By symptom
+- Works locally, fails in prod: env/config diff, case-sensitive paths, timezone, missing migration, stale cache.
+- Intermittent: race, shared state, clock, network retry storms, resource exhaustion (fds, connections, memory).
+- Slow: profile first (CPU vs IO vs lock), check N+1 queries, unbounded lists, missing indexes, chatty IPC.
+- Wrong output, no error: stale state, cache, off-by-one, encoding, silent fallback swallowing the real error.
+- Tool/agent loops: missing stop condition, result not fed back, schema mismatch, context overflow compaction losing state.

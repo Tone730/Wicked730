@@ -17,3 +17,9 @@
 
 ## Review checklist
 Correctness, edge cases, error handling, tests, performance hot spots, security, readability, API compatibility, migration/rollback for data changes.
+
+## Architecture patterns
+- Boundaries: validate at edges, trust inside; modules own their data, expose narrow interfaces.
+- Idempotency for retries; queues for slow work; cache with explicit invalidation owner.
+- Feature flags for risky launches; migrations expand-migrate-contract; rollback plan before deploy.
+- Prefer boring tech for the core, novelty at the edges where failure is cheap.

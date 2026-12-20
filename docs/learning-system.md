@@ -100,3 +100,12 @@ filters, optional Rafael-approval mode before anything enters a dataset.
 - Eval gate means no wasted promotion of a worse model; rollback is free.
 - Shadow/distillation data arrives as a byproduct of normal AbyssCode use —
   no separate data-collection sessions.
+
+## Round 3 — total coverage
+- Teachers: every model/provider/harness class mapped with trust weights
+  and per-class extraction prompts (teacher-roster.md, extraction-prompts.md).
+- Resources: every AbyssCode tool mapped to channels/kinds/skills with a
+  coverage matrix + taxonomy (resource-map.md, event-taxonomy.json).
+- Curriculum: staged skill tree with measurable levels (docs/curriculum.md).
+- Self-teaching: self-questioning, weakness drills, sandbox tool practice,
+  rejection gym, research sprints (self-teaching.md).

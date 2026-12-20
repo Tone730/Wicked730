@@ -21,3 +21,17 @@
 11. Growth dashboard: learning/scripts/growth_metrics.py JSON → panel showing
     events per channel, dataset growth, adapter versions, eval trend.
 12. Approval mode UI: review queue for privacy-flagged / approval-held events.
+
+## Round 3 additions — total coverage
+13. Teacher wiring: every provider/model/harness in the picker maps to a
+    teacher class (learning/teacher-roster.json); events carry
+    teacher_class + weight; council emits disagreement events with
+    resolution evidence.
+14. Coverage checklist: any new AbyssCode feature adds a resource-map row
+    + taxonomy entry + event hook before merge; growth dashboard flags
+    channels at zero while their feature is used.
+15. Curriculum hooks: eval runner reports skill/level report card
+    (docs/curriculum.md); weakness drills + self-study scheduler run in
+    idle time (learning/self-teaching.md, loop.yaml budgets).
+16. Knowledge packs ship with app (12 packs); RAG retrieval tagged by
+    skill; pack updates via research sprints land as digest + diff.

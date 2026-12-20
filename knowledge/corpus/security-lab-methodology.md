@@ -19,3 +19,8 @@ capa, Volatility, Frida, tshark.
 Every offensive concept is learned with its detection: Sigma/YARA rules,
 log sources, hardening steps, ATT&CK mapping. Goal: Rafael's systems get
 harder to attack, and lab/CTF skill grows.
+
+## Reporting
+- Finding format: title, affected asset, evidence, impact, CVSS/EPSS/KEV context, fix, retest result.
+- Severity by exploitability + exposure, not scanner output alone; false positives marked with reason.
+- Lab hygiene: isolated VLAN/VM snapshots, synthetic data, scope written down before active testing.

@@ -1,8 +1,14 @@
 # Wicked730
 
+![version](https://img.shields.io/badge/version-v0.0.4-blue)
+![base](https://img.shields.io/badge/base-Qwen3--Coder--30B--A3B%20abliterated-purple)
+![license](https://img.shields.io/badge/license-Apache--2.0-green)
+![context](https://img.shields.io/badge/context-262K-orange)
+![local](https://img.shields.io/badge/local--first-Ollama%20%7C%20llama.cpp%20%7C%20vLLM-black)
+
 Rafael's own AI model: fully uncensored/abliterated, elite coding + tool calling, long context, local-first, and designed to grow from his projects, conversations, and Obsidian vault.
 
-> Status: **v0 foundation + learning system** (2026-12-20). Wicked730 v0 = verified abliterated base + persona/Modelfile + training/eval pipeline + front-loaded capability (knowledge packs, prompt modules, few-shot, tool mastery, LoRA adapters) + a learning system that grows from chats with any model, code, terminal, documents, vault, pictures, audio/video, and feedback — so training stays light and rare (docs/learning-system.md). No weights are trained in this repo yet, and nothing here touches AbyssCode — integration is planned separately (docs/abysscode-integration.md). All other models remain usable alongside Wicked730.
+> Status: **v0.0.4 — foundation + learning system + total coverage + release packaging** (2026-12-20). Wicked730 v0 = verified abliterated base + persona/Modelfile + training/eval pipeline + front-loaded capability (knowledge packs, prompt modules, few-shot, tool mastery, LoRA adapters) + a learning system that grows from chats with any model, code, terminal, documents, vault, pictures, audio/video, and feedback — so training stays light and rare (docs/learning-system.md). No weights are trained in this repo yet, and nothing here touches AbyssCode — integration is planned separately (docs/abysscode-integration.md). All other models remain usable alongside Wicked730.
 
 ## Chosen base
 **Primary:** `huihui-ai/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated`
@@ -29,12 +35,16 @@ LM Studio / llama.cpp / vLLM presets: serving/.
 ## Roadmap
 1. v0 (this repo): base + persona + serving + seed data + eval suite.
 2. v0+learning (this repo): knowledge packs, prompt modules/few-shot, tool mastery, LoRA adapter configs, shadow learning + distillation + vision sidecar + continuous loop with runnable pipeline scripts.
-3. v0.1: first adapter refreshes (persona/tool-calling) on seed + Rafael data exports — adapters/ + training/ configs ready; eval-gated.
-4. v0.2: merge proven adapters, re-abliteration check, GGUF quantize (Q4_K_M/Q5_K_M/Q8_0), publish weights (HF) + Ollama.
-5. v1: AbyssCode integration incl. learning hooks + growth dashboard (docs/abysscode-integration.md), benchmark vs base, continuous growth loop live.
+3. Round 3 (this repo): teacher roster (every model class + weights + disagreement learning), resource coverage matrix + event taxonomy (25 channels), knowledge packs 4->12 (47 chunks), seed/few-shot/eval expansion, curriculum skill tree, self-teaching loops.
+4. v0.1: first adapter refreshes (persona/tool-calling) on seed + Rafael data exports — adapters/ + training/ configs ready; eval-gated.
+5. v0.2: merge proven adapters, re-abliteration check, GGUF quantize (Q4_K_M/Q5_K_M/Q8_0), publish weights (HF) + Ollama.
+6. Round 4 (this repo): versioning, changelog, HF/Ollama publishing prep, benchmark template, community kit, public roadmap (ROADMAP.md).
+7. v1: AbyssCode integration incl. learning hooks + growth dashboard (docs/abysscode-integration.md), benchmark vs base, continuous growth loop live.
 
 ## Layout
 - persona/ system prompts, prompt modules, few-shot | knowledge/ RAG packs + builder | tools/ tool mastery pack
-- adapters/ LoRA adapter configs | learning/ schemas, channel designs, pipeline scripts, loop config
+- adapters/ LoRA adapter configs | learning/ teacher roster, resource map, taxonomy, schemas, channel designs, pipeline + self-study scripts, loop config
 - serving/ Modelfile + presets | training/ Unsloth/Axolotl/LLaMA-Factory/abliteration/quantize
 - data/ dataset spec, seed JSONL, validation scripts | eval/ benchmark prompts + rubric | docs/ selection, architecture, learning system, plans
+
+Docs: ROADMAP.md · CHANGELOG.md · MODEL_CARD.md · docs/versioning.md · docs/api-serving.md · publishing/ · benchmarks/ · examples/
