@@ -1,0 +1,4 @@
+# Training plan
+Stage 0 v0: persona-only (Modelfile). Stage 1 SFT QLoRA r=16-32, lr 1e-4..2e-4 cosine, 2-3 epochs, seq 4096-8192 (pack), bf16, on seed+exports+public mix (data/README.md). Stage 2 preference pass (DPO) on council winner/loser + corrections if data suffices. Stage 3 refusal probe; re-abliterate with training/abliteration if refusals returned. Stage 4 merge LoRA, quantize GGUF, eval, publish.
+Compute estimates: dense 27B QLoRA ~24GB VRAM (4090) hours-scale for 20-50k examples; MoE 30B-A3B QLoRA plan 48GB (A6000/L40S rental ~$0.50-1.50/hr class) or 80GB A100/H100 for comfort; full FT not planned. Budget first run: single-digit to low-tens of dollars cloud, or free on own GPU slower.
+Guardrails: hold out eval set never trained on; checkpoint each epoch; compare vs base before shipping; keep censored-base regression check (coding must not drop > agreed threshold).

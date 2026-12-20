@@ -1,0 +1,10 @@
+*.gguf
+*.safetensors
+data/train.jsonl
+out-*/
+wicked730-merged/
+wicked730-gguf/
+__pycache__/
+knowledge/dist/
+data/exports/
+adapters/out/

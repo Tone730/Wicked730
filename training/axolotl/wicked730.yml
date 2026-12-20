@@ -1,0 +1,23 @@
+base_model: huihui-ai/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated
+load_in_4bit: true
+adapter: qlora
+lora_r: 32
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: [q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj]
+datasets:
+  - path: ../../data/train.jsonl
+    type: chat_template
+    field_messages: messages
+sequence_len: 8192
+sample_packing: true
+micro_batch_size: 2
+gradient_accumulation_steps: 8
+num_epochs: 3
+learning_rate: 0.0001
+lr_scheduler: cosine
+warmup_ratio: 0.03
+bf16: true
+output_dir: ./out-wicked730
+save_strategy: epoch
+# run: axolotl train wicked730.yml ; merge: axolotl merge-lora wicked730.yml

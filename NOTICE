@@ -1,0 +1,6 @@
+Wicked730
+Base model: Qwen/Qwen3-Coder-30B-A3B-Instruct (Alibaba Qwen team), Apache-2.0.
+Abliterated variant: huihui-ai/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated (huihui-ai), Apache-2.0 declared.
+GGUF quantizations referenced: mradermacher / Pavelonia / bartowski community quants.
+Training tools referenced: Unsloth (unslothai/unsloth, Apache-2.0), Axolotl (axolotl-ai-cloud/axolotl), LLaMA-Factory (hiyouga/LLaMA-Factory), llama.cpp (ggml-org/llama.cpp).
+Datasets referenced retain their own licenses — see data/README.md. No upstream endorsement implied.

@@ -1,0 +1,21 @@
+# Wicked730 continuous growth loop config
+collect:
+  channels: [chat, shadow-chat, council, code, git, terminal, document, vault, web, image, audio, video, feedback, test-result, tool-trace]
+  approval_mode: false        # true = Rafael approves events before dataset use
+  exclude_patterns: ["api[_-]?key", "secret", "password", "token", "private key"]
+filter:
+  dedup: exact+near           # scripts/distill_filter.py
+  min_quality: verified_or_accepted_preferred
+  replay_buffer_ratio: 0.10
+refresh:
+  trigger: {data_growth_pct: 25, or_every_days: 7}
+  adapters: [persona, coding-style, security, tool-calling]
+  method: qlora               # adapters/*.yml
+eval_gate:
+  suite: eval/prompts.jsonl
+  promote_only_on_win: true
+  rollback: keep_previous_adapter
+vision_sidecar:
+  default: huihui_ai/qwen2.5-vl-abliterated:7b   # Ollama; Qwen3-VL via llama.cpp optional
+audio:
+  transcriber: whisper.cpp    # or faster-whisper; local

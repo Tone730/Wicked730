@@ -1,0 +1,21 @@
+model_name_or_path: huihui-ai/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated
+stage: sft
+do_train: true
+finetuning_type: lora
+quantization_bit: 4
+lora_rank: 32
+lora_alpha: 32
+lora_target: all
+dataset: wicked730_train
+template: qwen3
+cutoff_len: 8192
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+output_dir: ./out-wicked730
+save_strategy: epoch
+# register dataset in data/dataset_info.json as sharegpt/messages; run: llamafactory-cli train wicked730_sft.yaml
