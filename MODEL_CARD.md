@@ -59,6 +59,16 @@ from abliteration; no native vision (sidecar); MoE fine-tuning heavier
 than dense; long context = large KV cache (reduce num_ctx on small GPUs);
 abliteration scope publisher-unstated — verify, don't assume.
 
+## Family (v0.0.6)
+Wicked730 is now a family of three co-learning models (docs/family.md):
+Wicked730 (coding/tools, this card), **Wicked730-Deep** (reasoning/
+research; recreated from DeepSeek's open R1-Distill-Qwen-32B abliterated
+weights, MIT distill + Apache-2.0 base — our derivative, not DeepSeek's
+private training), **Wicked730-Vision** (vision/generalist; abliterated
+Qwen2.5-VL-7B, Apache-2.0). They learn together (council), specialize,
+then teach each other (cross-distillation, eval-gated): docs/co-learning.md.
+
 ## License
 Apache-2.0 (LICENSE/NOTICE; Qwen + huihui attribution required).
+Family bases: Deep = MIT/Apache-2.0 as above; Vision = Apache-2.0.
 Versioning: docs/versioning.md. Changelog: CHANGELOG.md.

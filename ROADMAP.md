@@ -15,6 +15,10 @@ AbyssCode. Local-first. All other models remain usable alongside it.
 - [x] v0.0.5 Autonomous 24/7 teacher learning: verified keyless teachers
       (OVH primary + backups, failover), daemon, weighted curriculum,
       coverage tracking
+- [x] v0.0.6 Family round: DeepSeek catalog, Wicked730-Deep (recreated
+      from DeepSeek open R1-distill abliterated weights) +
+      Wicked730-Vision, co-learning together → specialize → teach back
+      (docs/family.md, docs/co-learning.md)
 
 ## Next
 - [ ] v0.1 First adapter training (persona/tool-calling) on seed + Rafael

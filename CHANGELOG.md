@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.0.6 — 2026-12-20 (family round: DeepSeek expansion + co-learning)
+- DeepSeek catalog (docs/deepseek-catalog.md): V4-Pro/V4.1-Flash/V3.2/
+  V3.1/V3, R1 + distills, Coder-V2 (Lite 16B MoE), Janus-Pro/VL2/OCR,
+  huihui abliterated R1 distills; MIT vs DeepSeek Model License eras.
+- Wicked730 family (docs/family.md, family/family.json): Wicked730
+  (coding/tools), Wicked730-Deep (reasoning/research, recreated from
+  DeepSeek open R1-distill abliterated weights), Wicked730-Vision
+  (vision/generalist, abliterated Qwen2.5-VL). Personas + Modelfiles.
+- Co-learning (docs/co-learning.md, family/co-learning.json,
+  learning/co_learning.py mock-tested): phase 1 learn together
+  (council + cross-judging), phase 2 specialize (per-model curricula/
+  adapters), phase 3 teach back (cross-distillation packs + eval
+  gates + rollback). Peer teaching local-only; approvals unchanged.
+- Eval: eval/family-prompts.jsonl (core/specialty/teach-back sets).
+- AbyssCode spec items 22-26: family picker, council presets, router.
+
 ## v0.0.5 — 2026-12-20 (round 5: autonomous 24/7 teacher learning)
 - Keyless teacher research + live verification: OVHcloud anonymous primary
   (Qwen3.8-27B/gpt-oss verified), Pollinations fallback (broken upstream),

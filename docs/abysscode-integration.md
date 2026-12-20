@@ -47,3 +47,16 @@
     sliders (learning/curriculum-topics.json); weakness drills from evals.
 21. Privacy panel: what leaves the machine (synthetic questions only by
     default), per-teacher data notes, personal-data toggle default off.
+
+## v0.0.6 additions — Wicked730 family (docs/family.md)
+22. Family picker group: Wicked730 (Code/Tools), Wicked730-Deep
+    (Deep Reasoning, DeepSeek R1-distill abliterated recreate),
+    Wicked730-Vision (Vision) — role/size/context/license/uncensored
+    badges, one-click pull + create from family/ Modelfiles.
+23. Council presets: Family Council (all three + judge), Code+Deep,
+    Vision+Code; disagreement events feed co-learning.
+24. Task router: code/tools → Wicked730, reasoning/research → Deep,
+    image/document → Vision, uncertain → council; decisions logged.
+25. Co-learning panel: phase (together/specialize/teach-back), adapter
+    versions, teach-back queue + eval deltas, approval gates.
+26. Shared memory: one vault store, per-model views, source-model tags.

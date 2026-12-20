@@ -1,6 +1,6 @@
 # Wicked730
 
-![version](https://img.shields.io/badge/version-v0.0.5-blue)
+![version](https://img.shields.io/badge/version-v0.0.6-blue)
 ![base](https://img.shields.io/badge/base-Qwen3--Coder--30B--A3B%20abliterated-purple)
 ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 ![context](https://img.shields.io/badge/context-262K-orange)
@@ -8,7 +8,7 @@
 
 Rafael's own AI model: fully uncensored/abliterated, elite coding + tool calling, long context, local-first, and designed to grow from his projects, conversations, and Obsidian vault.
 
-> Status: **v0.0.5 — autonomous 24/7 teacher learning** (2026-12-20). Verified keyless teachers (OVHcloud anonymous primary + backups) teach Wicked730 around the clock via learning/autonomous/daemon.py; see docs/keyless-teachers.md. Wicked730 v0 = verified abliterated base + persona/Modelfile + training/eval pipeline + front-loaded capability (knowledge packs, prompt modules, few-shot, tool mastery, LoRA adapters) + a learning system that grows from chats with any model, code, terminal, documents, vault, pictures, audio/video, and feedback — so training stays light and rare (docs/learning-system.md). No weights are trained in this repo yet, and nothing here touches AbyssCode — integration is planned separately (docs/abysscode-integration.md). All other models remain usable alongside Wicked730.
+> Status: **v0.0.6 — Wicked730 family + co-learning** (2026-12-20). Three models that learn together, specialize, then teach each other: Wicked730 (coding/tools), Wicked730-Deep (reasoning/research, recreated from DeepSeek's open R1-distill abliterated weights), Wicked730-Vision (vision/generalist) — docs/family.md, docs/co-learning.md, docs/deepseek-catalog.md. Previously v0.0.5 autonomous 24/7 teacher learning. Verified keyless teachers (OVHcloud anonymous primary + backups) teach Wicked730 around the clock via learning/autonomous/daemon.py; see docs/keyless-teachers.md. Wicked730 v0 = verified abliterated base + persona/Modelfile + training/eval pipeline + front-loaded capability (knowledge packs, prompt modules, few-shot, tool mastery, LoRA adapters) + a learning system that grows from chats with any model, code, terminal, documents, vault, pictures, audio/video, and feedback — so training stays light and rare (docs/learning-system.md). No weights are trained in this repo yet, and nothing here touches AbyssCode — integration is planned separately (docs/abysscode-integration.md). All other models remain usable alongside Wicked730.
 
 ## Chosen base
 **Primary:** `huihui-ai/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated`
