@@ -172,6 +172,17 @@ class TeacherRouter:
             # moves to the next model for this same question.
             for _attempt in range(max(1, len(t.get("models") or [1]))):
                 if not model: break
+                # Daily budget is checked AND counted before EVERY provider
+                # attempt, not once per question / only on success: a
+                # question that fails repeatedly through rotation must
+                # never exceed max_requests_per_day or a teacher daily_cap.
+                if self.state.total_today() >= self.cfg.get("max_requests_per_day", 240):
+                    self.state.save()
+                    return {"error": "daily budget reached", "teacher": None,
+                            "rotation_trail": trail}
+                if t.get("daily_cap") and self.state.quota_used(tid) >= t["daily_cap"]:
+                    break  # this teacher capped; rotate to next provider
+                self.state.quota_add(tid)  # every attempt counts, win or fail
                 try:
                     text, latency = self._call(t, model, prompt, system); break
                 except Exception as e:
@@ -189,7 +200,7 @@ class TeacherRouter:
                 if provider_wide or not t.get("models"):
                     self._record_fail(t, last_err or RuntimeError("no model available"))
                 continue
-            self.state.quota_add(tid)
+            # quota already counted before the attempt (see above)
             self.state.data["last_call"][f"{tid}/{model}"] = time.time()
             h = self.state.data["health"].setdefault(tid, {"ok": 0, "fail": 0})
             h["ok"] = h.get("ok", 0) + 1; h["last_ok"] = now()
